@@ -19,11 +19,25 @@ const includeCompleto = {
 
 interface FiltrosProducto {
   estado?: EstadoProducto;
+  categoriaSlug? :string;
+  busqueda?: string;
 }
 
-export const findAll = ({ estado }: FiltrosProducto = {}) => {
+export const findAll = ({ estado, categoriaSlug, busqueda }: FiltrosProducto = {}) => {
+  // Armamos el "where" de Prisma de forma dinámica.
+  // Cada condición solo se agrega SI el filtro fue enviado.
+  const where: Prisma.ProductoWhereInput = {
+    ...(estado ? { estado } : {}),
+
+    // NUEVO: si hay categoriaSlug, filtra por la relación "categoria"
+    // Esto le dice a Prisma: "ve a la tabla categoria, y busca donde slug = categoriaSlug"
+    ...(categoriaSlug ? { categoria: { slug: categoriaSlug } } : {}),
+
+    ...(busqueda ? { nombre: { contains: busqueda } } : {}),
+  };
+
   return prisma.producto.findMany({
-    where: estado ? { estado } : undefined,
+    where,
     include: includeCompleto,
     orderBy: { fechaRegistro: 'desc' },
   });

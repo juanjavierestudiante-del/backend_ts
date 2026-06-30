@@ -4,9 +4,19 @@ import { Prisma, EstadoProducto } from '@prisma/client';
 import * as productoRepository from '../repositories/producto.repository.js';
 import { generarSlug, AppError } from '../utils/helpers.js';
 import type { CrearProductoInput, ActualizarProductoInput } from '../validations/producto.validation.js';
+//filtro por busqueda categiria y estado priemro hcamos un interdaz
+interface FiltrosProducto {
+  estado?: string; 
+  categoria? :string;
+  q?: string;
+}
 
-export const listar = (filtros: { estado?: string }) =>
-  productoRepository.findAll({ estado: filtros.estado as EstadoProducto | undefined });
+export const listar = (filtros: FiltrosProducto) =>
+  productoRepository.findAll({ 
+    estado: filtros.estado as EstadoProducto | undefined ,
+    categoriaSlug: filtros.categoria,
+    busqueda: filtros.q
+  });
 
 export const obtenerPorId = async (idProducto: number | string) => {
   const producto = await productoRepository.findById(idProducto);

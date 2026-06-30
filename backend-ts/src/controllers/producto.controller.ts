@@ -5,8 +5,16 @@ import * as productoService from '../services/producto.service.js';
 import { asyncHandler } from '../utils/helpers.js';
 
 export const listar = asyncHandler(async (req: Request, res: Response) => {
-  const { estado } = req.query;
-  const productos = await productoService.listar({ estado: estado as string | undefined });
+  // Antes: const { estado } = req.query;
+  // Ahora: también leemos "categoria" y "q" de la URL
+  const { estado, categoria, q } = req.query;
+
+  const productos = await productoService.listar({
+    estado: estado as string | undefined,
+    categoria: categoria as string | undefined, // NUEVO
+    q: q as string | undefined,                   // NUEVO
+  });
+
   res.json(productos);
 });
 

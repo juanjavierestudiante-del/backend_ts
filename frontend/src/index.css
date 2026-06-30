@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen bg-fixed;
+    background-image: url("https://res.cloudinary.com/dslh6rwix/image/upload/q_auto/f_auto/v1781310826/fondo_erliih.eps");
+  }
+}
+    
