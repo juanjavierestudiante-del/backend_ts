@@ -18,7 +18,7 @@ export default function ProductCard({ product }){
           src={imagen}
           alt={product.nombre}
           
-          className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
+          className="object-cover w-full h-full transition-transform duration-500 opacity-50 group-hover:scale-110"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 via-transparent to-transparent" />

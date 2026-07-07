@@ -28,23 +28,25 @@ import AgregarProducto from "./pages/admin/Productos/AgregarProducto";
 import ListarProductos from "./pages/admin/Productos/ListarProductos";
 import AdminImagenes from "./pages/admin/Productos/AdminImagenes";
 //type Script
-import MenuCategorias from "./components/Categoria/MenuCategorias";
+import MenuCategorias from "./components/Categoria/MenuCategorias"; // no lo estoy usando, pero lo dejo por si acaso
 import PaginaProducto from "./pages/Producto/PaginaProducto";
 import PaginaCategoria from "./pages/Categoria/PaginaCategoria";
-
+import Catalogo from "./pages/Catalogo/PaginaCatalogo";
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Navbar />
-        <MenuCategorias/>
-       
+
         <Routes>
           {/* prueva TypeScript*/}
           <Route path="/home2" element={<Home2 />} />
-          <Route path="/categoria/:slug" element={<PaginaCategoria />} />
-        <Route path="/productos/:slug" element={<PaginaProducto />} />
+                   
+          <Route path="/productos/:slug" element={<PaginaProducto />} />
+
+          <Route path="/categoria/:slug" element={<Catalogo />} /> 
+          <Route path="/catalogo" element={<Catalogo />} />
           {/*jsx*/}
           <Route path="/" element={<Home />} />
           <Route path="/tienda" element={<Tienda />} />
@@ -55,25 +57,17 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/perfil" element={<Perfil />} />
-
           {/* Administración */}
-          <Route
-            path="/admin/agregar-producto"
-            element={<AgregarProducto />}
-          />
-
+          <Route path="/admin/agregar-producto" element={<AgregarProducto />} />
           <Route
             path="/admin/mostrar-productos"
             element={<ListarProductos />}
           />
-
           <Route
             path="/admin/productos/:id/imagenes"
             element={<AdminImagenes />}
           />
-
           //RUTAS DE LA MIGRACCION DE TSX
-          
         </Routes>
 
         <Footer />

@@ -15,13 +15,13 @@ export default function ProductoCard({ producto }: Props) {
   return (
     <Link
       to={`/productos/${producto.slug}`}
-      className="group block overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+      className="block overflow-hidden transition duration-300 bg-white border border-gray-200 shadow-sm group rounded-3xl hover:-translate-y-1 hover:shadow-lg"
     >
       {imagen && (
         <img
           src={imagen.url}
           alt={producto.nombre}
-          className="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+          className="object-cover w-full h-64 transition duration-300 group-hover:scale-105"
         />
       )}
 

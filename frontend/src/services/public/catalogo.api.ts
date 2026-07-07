@@ -5,7 +5,7 @@
 import publicApi from '../axios';
 import type { Categoria, Producto } from '../../types/catalogo.types';
 
-// GET /api/categorias
+// GET /api/categorias  
 // Trae el árbol completo de categorías para el menú de navegación
 export const getCategorias = async (): Promise<Categoria[]> => {
   const { data } = await publicApi.get('/categorias');
