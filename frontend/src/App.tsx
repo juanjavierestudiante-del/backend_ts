@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 
@@ -27,11 +27,20 @@ import Perfil from "./pages/Perfil/Perfil";
 import AgregarProducto from "./pages/admin/Productos/AgregarProducto";
 import ListarProductos from "./pages/admin/Productos/ListarProductos";
 import AdminImagenes from "./pages/admin/Productos/AdminImagenes";
-//type Script
+// ====================
+// TypeScript
+// ====================
 import MenuCategorias from "./components/Categoria/MenuCategorias"; // no lo estoy usando, pero lo dejo por si acaso
 import PaginaProducto from "./pages/Producto/PaginaProducto";
 import PaginaCategoria from "./pages/Categoria/PaginaCategoria";
 import Catalogo from "./pages/Catalogo/PaginaCatalogo";
+// nuevo LoginPage.tsx
+import LoginPage from "./pages/admin/LoginPage";
+import DashboardPage from "./pages/admin/DashboardPage";
+import ProtectedRoute from "./components/admin/ProtectedRoute";
+import AdminLayout from "./components/admin/AdminLayout";
+import ProductoFormPage from "./pages/admin/ProductoFormPage";
+import ProductosPage from "./pages/admin/ProductosPage";
 
 export default function App() {
   return (
@@ -42,11 +51,10 @@ export default function App() {
         <Routes>
           {/* prueva TypeScript*/}
           <Route path="/home2" element={<Home2 />} />
-                   
           <Route path="/productos/:slug" element={<PaginaProducto />} />
-
-          <Route path="/categoria/:slug" element={<Catalogo />} /> 
+          <Route path="/categoria/:slug" element={<Catalogo />} />
           <Route path="/catalogo" element={<Catalogo />} />
+          {/* fin prueva TypeScript*/}
           {/*jsx*/}
           <Route path="/" element={<Home />} />
           <Route path="/tienda" element={<Tienda />} />
@@ -54,10 +62,32 @@ export default function App() {
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/contactos" element={<Contacto />} />
           <Route path="/nosotros" element={<Nosotros />} />
+          {/* login page de TypeScript */}
+          <Route path="/admin/login" element={<LoginPage />} />
+          {/* ── ADMIN: RUTAS PROTEGIDAS CON LAYOUT ─── */}
+          {/* Todo lo que va adentro de AdminLayout requiere token */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            {/* Outlet de AdminLayout renderiza estas páginas hijas */}
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="productos" element={<ProductosPage />} />
+            <Route path="productos/nuevo" element={<ProductoFormPage />} />
+            <Route path="productos/:id/editar" element={<ProductoFormPage />} />
+            {/* Acá van a ir: productos, categorias, inventario, etc. */}
+          </Route>
+
+          {/* rutas de  login, registro y perfil JSX*/}
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/perfil" element={<Perfil />} />
-          {/* Administración */}
+          {/* Administración probablemte lo borremos  JSX */}
           <Route path="/admin/agregar-producto" element={<AgregarProducto />} />
           <Route
             path="/admin/mostrar-productos"
@@ -67,7 +97,6 @@ export default function App() {
             path="/admin/productos/:id/imagenes"
             element={<AdminImagenes />}
           />
-          //RUTAS DE LA MIGRACCION DE TSX
         </Routes>
 
         <Footer />

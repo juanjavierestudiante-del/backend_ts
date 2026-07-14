@@ -126,7 +126,7 @@ export default function Nav() {
               </Link>
             ) : (
               <Link
-                to="/login"
+                to="/admin/login"
                 className="px-3 py-2 text-sm font-semibold transition-all duration-300 rounded-full bg-white/10 hover:bg-white/20"
               >
                 Login

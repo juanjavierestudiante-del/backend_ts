@@ -60,4 +60,5 @@ export interface Producto {
   imagenes: ImagenProducto[];
   variantes: Variante[];
   categoria: Categoria;
+  estado: 'Activo' | 'Inactivo' | 'Borrador' | 'Descontinuado';
 }
