@@ -2,21 +2,28 @@
 // Lista las variantes existentes, permite crear, editar, eliminar
 // y subir imágenes por variante.
 
-import { useState } from 'react';
-import { Button, Badge, Spinner } from 'flowbite-react';
-import { HiPlus, HiPencil, HiTrash, HiUpload, HiPhotograph } from 'react-icons/hi';
+import { useState } from "react";
+import { Button, Badge, Spinner } from "flowbite-react";
+import {
+  HiPlus,
+  HiPencil,
+  HiTrash,
+  HiUpload,
+  HiPhotograph,
+} from "react-icons/hi";
 import {
   useVariantesPorProducto,
   useCrearVariante,
   useActualizarVariante,
   useEliminarVariante,
-} from '../../hooks/admin/useVariantes';
+} from "../../hooks/admin/useVariantes";
 import {
   useSubirImagenVariante,
   useEliminarImagenVariante,
-} from '../../hooks/admin/useImagenes';
-import VarianteForm from './VarianteForm';
-import { useRef } from 'react';
+} from "../../hooks/admin/useImagenes";
+import VarianteForm from "./VarianteForm";
+import { useRef } from "react";
+import AtributoSelector from "./AtributoSelector";
 
 interface Props {
   idProducto: number;
@@ -25,24 +32,27 @@ interface Props {
 export default function VarianteEditor({ idProducto }: Props) {
   const { data: variantes, isLoading } = useVariantesPorProducto(idProducto);
   const { mutate: crear, isPending: creando } = useCrearVariante();
-  const { mutate: actualizar, isPending: actualizando } = useActualizarVariante(idProducto);
+  const { mutate: actualizar, isPending: actualizando } =
+    useActualizarVariante(idProducto);
   const { mutate: eliminar } = useEliminarVariante(idProducto);
   const { mutate: subirImg } = useSubirImagenVariante(idProducto);
   const { mutate: eliminarImg } = useEliminarImagenVariante(idProducto);
 
   // Controla qué formulario está abierto:
   // 'nuevo' = formulario de creación, number = id de la variante en edición, null = ninguno
-  const [formAbierto, setFormAbierto] = useState<'nuevo' | number | null>(null);
+  const [formAbierto, setFormAbierto] = useState<"nuevo" | number | null>(null);
 
   // Referencia al input de archivo (uno por variante, reutilizamos con un ref + estado)
   const inputRef = useRef<HTMLInputElement>(null);
-  const [varianteParaImagen, setVarianteParaImagen] = useState<number | null>(null);
+  const [varianteParaImagen, setVarianteParaImagen] = useState<number | null>(
+    null,
+  );
 
   const handleSubirImagen = (e: React.ChangeEvent<HTMLInputElement>) => {
     const archivo = e.target.files?.[0];
     if (!archivo || !varianteParaImagen) return;
     subirImg({ idVariante: varianteParaImagen, archivo, principal: true });
-    e.target.value = '';
+    e.target.value = "";
   };
 
   const abrirSelectorImagen = (idVariante: number) => {
@@ -54,21 +64,23 @@ export default function VarianteEditor({ idProducto }: Props) {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-3">
+      <div className="flex items-center justify-between mb-3">
         <p className="text-sm font-medium text-gray-700">
           Variantes ({variantes?.length || 0})
         </p>
         <Button
           size="xs"
-          onClick={() => setFormAbierto(formAbierto === 'nuevo' ? null : 'nuevo')}
+          onClick={() =>
+            setFormAbierto(formAbierto === "nuevo" ? null : "nuevo")
+          }
         >
-          <HiPlus className="mr-1 h-3 w-3" />
+          <HiPlus className="w-3 h-3 mr-1" />
           Nueva variante
         </Button>
       </div>
 
       {/* Formulario de nueva variante */}
-      {formAbierto === 'nuevo' && (
+      {formAbierto === "nuevo" && (
         <div className="mb-4">
           <VarianteForm
             idProducto={idProducto}
@@ -84,45 +96,52 @@ export default function VarianteEditor({ idProducto }: Props) {
       {/* Lista de variantes */}
       <div className="flex flex-col gap-3">
         {variantes?.map((variante: any) => (
-          <div key={variante.idVariante} className="border rounded-lg p-3 bg-white">
-
+          <div
+            key={variante.idVariante}
+            className="p-3 bg-white border rounded-lg"
+          >
             {/* Cabecera de la variante */}
-            <div className="flex justify-between items-start mb-2">
+            <div className="flex items-start justify-between mb-2">
               <div>
-                <span className="font-mono text-sm font-medium">{variante.sku}</span>
-                <div className="flex gap-2 mt-1 flex-wrap">
-
+                <span className="font-mono text-sm font-medium">
+                  {variante.sku}
+                </span>
+                <div className="flex flex-wrap gap-2 mt-1">
                   {/* Atributos de la variante (Color: Rojo, Tamaño: 11") */}
-                  {variante.varianteAtributo?.map((va: any) => (
-                    <Badge key={va.idValor} color="indigo" size="sm">
-                      {va.valorAtributo.atributo.nombre}: {va.valorAtributo.valor}
-                    </Badge>
-                  ))}
-
+                  {/* ✅ POR ESTO (el selector interactivo) */}
+                  <AtributoSelector
+                    idVariante={variante.idVariante}
+                    idProducto={idProducto}
+                    atributosAsignados={variante.varianteAtributo || []}
+                  />
                   {/* Precio */}
                   <Badge color="success" size="sm">
                     Bs. {Number(variante.precioVenta).toFixed(2)}
                     {variante.precioOferta && (
-                      <span className="ml-1 line-through text-gray-400">
+                      <span className="ml-1 text-gray-400 line-through">
                         → Bs. {Number(variante.precioOferta).toFixed(2)}
                       </span>
                     )}
                   </Badge>
-
                   {/* Stock */}
                   <Badge
-                    color={variante.inventario?.stockActual > variante.inventario?.stockMinimo
-                      ? 'success' : 'failure'}
+                    color={
+                      variante.inventario?.stockActual >
+                      variante.inventario?.stockMinimo
+                        ? "success"
+                        : "failure"
+                    }
                     size="sm"
                   >
                     Stock: {variante.inventario?.stockActual ?? 0}
                   </Badge>
-
                   {/* Estado */}
-                  <Badge color={variante.estado === 'Activo' ? 'success' : 'gray'} size="sm">
+                  <Badge
+                    color={variante.estado === "Activo" ? "success" : "gray"}
+                    size="sm"
+                  >
                     {variante.estado}
                   </Badge>
-
                 </div>
               </div>
 
@@ -134,18 +153,22 @@ export default function VarianteEditor({ idProducto }: Props) {
                   onClick={() => abrirSelectorImagen(variante.idVariante)}
                   title="Subir imagen"
                 >
-                  <HiUpload className="h-3 w-3" />
+                  <HiUpload className="w-3 h-3" />
                 </Button>
 
                 <Button
                   size="xs"
                   color="light"
                   onClick={() =>
-                    setFormAbierto(formAbierto === variante.idVariante ? null : variante.idVariante)
+                    setFormAbierto(
+                      formAbierto === variante.idVariante
+                        ? null
+                        : variante.idVariante,
+                    )
                   }
                   title="Editar"
                 >
-                  <HiPencil className="h-3 w-3" />
+                  <HiPencil className="w-3 h-3" />
                 </Button>
 
                 <Button
@@ -157,7 +180,7 @@ export default function VarianteEditor({ idProducto }: Props) {
                   }}
                   title="Eliminar"
                 >
-                  <HiTrash className="h-3 w-3" />
+                  <HiTrash className="w-3 h-3" />
                 </Button>
               </div>
             </div>
@@ -166,11 +189,11 @@ export default function VarianteEditor({ idProducto }: Props) {
             {variante.imagenes?.length > 0 && (
               <div className="flex gap-2 mt-2">
                 {variante.imagenes.map((img: any) => (
-                  <div key={img.idImagen} className="relative group w-16 h-16">
+                  <div key={img.idImagen} className="relative w-16 h-16 group">
                     <img
                       src={img.url}
                       alt="variante"
-                      className="w-full h-full object-cover rounded border"
+                      className="object-cover w-full h-full border rounded"
                     />
                     <button
                       onClick={() => eliminarImg(img.idImagen)}
@@ -186,8 +209,8 @@ export default function VarianteEditor({ idProducto }: Props) {
 
             {/* Sin imágenes */}
             {variante.imagenes?.length === 0 && (
-              <p className="text-xs text-gray-400 flex items-center gap-1 mt-1">
-                <HiPhotograph className="h-3 w-3" />
+              <p className="flex items-center gap-1 mt-1 text-xs text-gray-400">
+                <HiPhotograph className="w-3 h-3" />
                 Sin imágenes
               </p>
             )}
@@ -203,20 +226,19 @@ export default function VarianteEditor({ idProducto }: Props) {
                   onGuardar={(data) => {
                     actualizar(
                       { id: variante.idVariante, body: data },
-                      { onSuccess: () => setFormAbierto(null) }
+                      { onSuccess: () => setFormAbierto(null) },
                     );
                   }}
                 />
               </div>
             )}
-
           </div>
         ))}
       </div>
 
       {/* Sin variantes */}
       {variantes?.length === 0 && (
-        <p className="text-sm text-gray-400 text-center py-4">
+        <p className="py-4 text-sm text-center text-gray-400">
           Sin variantes todavía
         </p>
       )}
