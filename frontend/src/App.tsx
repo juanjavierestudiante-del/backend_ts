@@ -41,6 +41,7 @@ import ProtectedRoute from "./components/admin/ProtectedRoute";
 import AdminLayout from "./components/admin/AdminLayout";
 import ProductoFormPage from "./pages/admin/ProductoFormPage";
 import ProductosPage from "./pages/admin/ProductosPage";
+import ProductoDetallePage from "./pages/admin/ProductoDetallePage";
 
 export default function App() {
   return (
@@ -79,7 +80,11 @@ export default function App() {
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="productos" element={<ProductosPage />} />
             <Route path="productos/nuevo" element={<ProductoFormPage />} />
-            <Route path="productos/:id/editar" element={<ProductoFormPage />} />
+            {/*dejamos de usar este formulario de producto*/}
+            {/* <Route path="productos/:id/editar" element={<ProductoFormPage />} /> */}
+            {/*nuevas rutas de administración*/}
+              <Route path="productos/:id/editar" element={<ProductoDetallePage />} />
+              <Route path="productos/:id" element={<ProductoDetallePage />} />
             {/* Acá van a ir: productos, categorias, inventario, etc. */}
           </Route>
 
