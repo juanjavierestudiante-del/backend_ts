@@ -1,13 +1,10 @@
 // Instancia de Axios para el admin.
 // Agrega el token automáticamente en cada petición via interceptor.
-
 import axios from 'axios';
-
 const adminApi = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:4000/api',
   headers: { 'Content-Type': 'application/json' },
 });
-
 // Antes de cada petición, agrega el token si existe
 adminApi.interceptors.request.use((config) => {
   const token = localStorage.getItem('admin_token');
@@ -16,12 +13,14 @@ adminApi.interceptors.request.use((config) => {
   }
   return config;
 });
-
 // Si el backend responde 401, limpia sesión y manda al login
+// (excepto si el 401 vino del propio login, ahí solo es "credenciales inválidas")
 adminApi.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const isLoginRequest = error.config?.url?.includes('/auth/login');
+
+    if (error.response?.status === 401 && !isLoginRequest) {
       localStorage.removeItem('admin_token');
       localStorage.removeItem('admin_usuario');
       window.location.href = '/admin/login';
@@ -29,7 +28,4 @@ adminApi.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
 export default adminApi;
-
-

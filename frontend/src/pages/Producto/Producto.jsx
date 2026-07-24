@@ -4,7 +4,7 @@ import { ShoppingCart } from "lucide-react";
 import * as api from "../../services/api";
 import { obt3ProductosRelacionados, obtProductoPorId } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
-import { Alert } from "flowbite-react";
+import Alert from "../../components/ui/Alert/Alert";
 
 // COMPONENTES HIJOS
 import ProductoGaleria from "../../components/Producto/ProductoGaleria";
@@ -110,7 +110,7 @@ export default function Producto() {
 
         {/* ALERTA DE ÉXITO */}
         {showAlert && (
-          <Alert color="success" onDismiss={() => setShowAlert(false)} className="mb-4">
+          <Alert type="success" onDismiss={() => setShowAlert(false)} className="mb-4">
             <div className="flex items-center gap-2">
               <ShoppingCart size={18} />
               <span className="font-medium">Producto agregado al carrito correctamente</span>

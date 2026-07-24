@@ -1,18 +1,17 @@
-// Formulario para crear o editar una variante.
-// Se usa dentro de VarianteEditor como un panel expandible.
-
-import { useState, useEffect } from 'react';
-import { Button, Label, TextInput, Select } from 'flowbite-react';
-import { useMarcas, useUnidades } from '../../hooks/admin/useAuxiliares';
-import type { VarianteBody } from '../../services/admin/variante.api';
+import { useState, useEffect } from 'react'
+import { useMarcas, useUnidades } from '../../hooks/admin/useAuxiliares'
+import type { VarianteBody } from '../../services/admin/variante.api'
+import Button from '../ui/Button/Button'
+import Input from '../ui/Input/Input'
+import Select from '../ui/Select/Select'
+import Label from '../ui/Label/Label'
 
 interface Props {
-  idProducto: number;
-  // Si viene "inicial" es modo edición, si no es creación
-  inicial?: Partial<VarianteBody> & { idVariante?: number };
-  onGuardar: (data: VarianteBody) => void;
-  onCancelar: () => void;
-  guardando: boolean;
+  idProducto: number
+  inicial?: Partial<VarianteBody> & { idVariante?: number }
+  onGuardar: (data: VarianteBody) => void
+  onCancelar: () => void
+  guardando: boolean
 }
 
 const formVacio = (idProducto: number): VarianteBody => ({
@@ -21,89 +20,88 @@ const formVacio = (idProducto: number): VarianteBody => ({
   precioVenta: 0,
   cantidadContenido: 1,
   estado: 'Activo',
-});
+})
 
 export default function VarianteForm({
   idProducto, inicial, onGuardar, onCancelar, guardando
 }: Props) {
-  const { data: marcas } = useMarcas();
-  const { data: unidades } = useUnidades();
+  const { data: marcas } = useMarcas()
+  const { data: unidades } = useUnidades()
 
   const [form, setForm] = useState<VarianteBody>(
     inicial ? { ...formVacio(idProducto), ...inicial } : formVacio(idProducto)
-  );
+  )
 
   useEffect(() => {
-    if (inicial) setForm({ ...formVacio(idProducto), ...inicial });
-  }, [inicial]);
+    if (inicial) setForm({ ...formVacio(idProducto), ...inicial })
+  }, [inicial])
 
   const set = (campo: keyof VarianteBody, valor: any) =>
-    setForm((prev) => ({ ...prev, [campo]: valor }));
+    setForm((prev) => ({ ...prev, [campo]: valor }))
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onGuardar(form);
-  };
+    e.preventDefault()
+    onGuardar(form)
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3 p-4 border rounded-lg bg-gray-50">
-      
-      {/* SKU */}
+    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3 p-4 border border-gray-700 rounded-lg bg-gray-800">
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >SKU</Label>
-        <TextInput
+        <Label className="block mb-1 text-base !text-purple-400" dark>SKU</Label>
+        <Input
           sizing="sm"
           value={form.sku}
           onChange={(e) => set('sku', e.target.value)}
           placeholder="GLB-LAT-ROJ-50"
           required
+          dark
         />
       </div>
 
-      {/* Código de barras */}
       <div>
-        <Label className="block mb-1 text-base !text-purple-500" >Código de barras </Label> 
-        <TextInput
+        <Label className="block mb-1 text-base !text-purple-400" dark>Código de barras</Label>
+        <Input
           sizing="sm"
           value={form.codigoBarras || ''}
           onChange={(e) => set('codigoBarras', e.target.value)}
           placeholder="Opcional"
+          dark
         />
       </div>
 
-      {/* Precio de venta */}
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >Precio de venta</Label>
-        <TextInput
+        <Label className="block mb-1 text-base !text-purple-400" dark>Precio de venta</Label>
+        <Input
           sizing="sm"
           type="number"
           step="0.01"
           value={form.precioVenta}
           onChange={(e) => set('precioVenta', Number(e.target.value))}
           required
+          dark
         />
       </div>
 
-      {/* Precio oferta */}
       <div>
-        <Label className="block mb-1 text-base !text-purple-500" >Precio oferta</Label>
-        <TextInput
+        <Label className="block mb-1 text-base !text-purple-400" dark>Precio oferta</Label>
+        <Input
           sizing="sm"
           type="number"
           step="0.01"
           value={form.precioOferta || ''}
           onChange={(e) => set('precioOferta', e.target.value ? Number(e.target.value) : undefined)}
           placeholder="Opcional"
+          dark
         />
       </div>
 
-      {/* Marca */}
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >Marca</Label>
+        <Label className="block mb-1 text-base !text-purple-400" dark>Marca</Label>
         <Select
           sizing="sm"
           value={form.idMarca || ''}
           onChange={(e) => set('idMarca', e.target.value ? Number(e.target.value) : undefined)}
+          dark
         >
           <option value="">Sin marca</option>
           {marcas?.map((m) => (
@@ -112,13 +110,13 @@ export default function VarianteForm({
         </Select>
       </div>
 
-      {/* Unidad */}
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >Unidad</Label>
+        <Label className="block mb-1 text-base !text-purple-400" dark>Unidad</Label>
         <Select
           sizing="sm"
           value={form.idUnidad || ''}
           onChange={(e) => set('idUnidad', e.target.value ? Number(e.target.value) : undefined)}
+          dark
         >
           <option value="">Sin unidad</option>
           {unidades?.map((u) => (
@@ -129,41 +127,39 @@ export default function VarianteForm({
         </Select>
       </div>
 
-      {/* Cantidad contenido */}
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >Cantidad contenido</Label>
-        <TextInput
+        <Label className="block mb-1 text-base !text-purple-400" dark>Cantidad contenido</Label>
+        <Input
           sizing="sm"
           type="number"
           value={form.cantidadContenido}
           onChange={(e) => set('cantidadContenido', Number(e.target.value))}
           placeholder="ej: 50"
+          dark
         />
       </div>
 
-      {/* Estado */}
       <div>
-        <Label  className="block mb-1 text-base !text-purple-500" >Estado</Label>
+        <Label className="block mb-1 text-base !text-purple-400" dark>Estado</Label>
         <Select
           sizing="sm"
           value={form.estado}
           onChange={(e) => set('estado', e.target.value as 'Activo' | 'Inactivo')}
+          dark
         >
           <option value="Activo">Activo</option>
           <option value="Inactivo">Inactivo</option>
         </Select>
       </div>
 
-      {/* Botones */}
       <div className="flex justify-end col-span-2 gap-2">
-        <Button size="sm" color="light" type="button" onClick={onCancelar}>
+        <Button size="sm" variant="light" type="button" onClick={onCancelar}>
           Cancelar
         </Button>
         <Button size="sm" type="submit" disabled={guardando}>
-  {guardando ? 'Guardando...' : 'Guardar variante'}
-</Button>
+          {guardando ? 'Guardando...' : 'Guardar variante'}
+        </Button>
       </div>
-
     </form>
-  );
+  )
 }

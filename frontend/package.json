@@ -13,8 +13,6 @@
   "dependencies": {
     "@tanstack/react-query": "^5.101.1",
     "axios": "^1.18.1",
-    "flowbite": "^4.0.2",
-    "flowbite-react": "^0.12.17",
     "lucide-react": "^1.17.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

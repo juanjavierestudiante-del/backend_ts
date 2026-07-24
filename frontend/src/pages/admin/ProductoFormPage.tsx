@@ -1,36 +1,31 @@
-// Formulario con TextInput, Textarea, Select, ToggleSwitch de Flowbite 0.12.x
-// Modo creación si no hay :id en la URL, modo edición si hay :id
-
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import {
-  Button,
-  Label,
-  TextInput,
-  Textarea,
-  Select,
-  ToggleSwitch,
-  Spinner,
-} from "flowbite-react";
+import { useEffect, useState } from "react"
+import { useNavigate, useParams } from "react-router-dom"
 import {
   useProductoAdmin,
   useCrearProducto,
   useActualizarProducto,
-} from "../../hooks/admin/useProductosAdmin";
-import { useCategoriasAdmin } from "../../hooks/admin/useCategoriasAdmin";
+} from "../../hooks/admin/useProductosAdmin"
+import { useCategoriasAdmin } from "../../hooks/admin/useCategoriasAdmin"
+import Button from "../../components/ui/Button/Button"
+import Input from "../../components/ui/Input/Input"
+import Textarea from "../../components/ui/Textarea/Textarea"
+import Select from "../../components/ui/Select/Select"
+import Label from "../../components/ui/Label/Label"
+import ToggleSwitch from "../../components/ui/ToggleSwitch/ToggleSwitch"
+import Loader from "../../components/ui/Loader/Loader"
 
 export default function ProductoFormPage() {
-  const navigate = useNavigate();
-  const { id } = useParams<{ id: string }>();
-  const esEdicion = !!id;
+  const navigate = useNavigate()
+  const { id } = useParams<{ id: string }>()
+  const esEdicion = !!id
 
   const { data: productoExistente, isLoading: loadingProducto } =
-    useProductoAdmin(Number(id));
+    useProductoAdmin(Number(id))
   const { data: categorias, isLoading: loadingCategorias } =
-    useCategoriasAdmin();
-  const { mutate: crear, isPending: creando } = useCrearProducto();
+    useCategoriasAdmin()
+  const { mutate: crear, isPending: creando } = useCrearProducto()
   const { mutate: actualizar, isPending: actualizando } =
-    useActualizarProducto();
+    useActualizarProducto()
 
   const [form, setForm] = useState({
     nombre: "",
@@ -40,10 +35,9 @@ export default function ProductoFormPage() {
     destacado: false,
     estado: "Borrador",
     rating: 0,
-  });
+  })
 
   useEffect(() => {
-    console.log("productoExistente", productoExistente);
     if (esEdicion && productoExistente) {
       setForm({
         nombre: productoExistente.nombre,
@@ -53,35 +47,35 @@ export default function ProductoFormPage() {
         destacado: productoExistente.destacado,
         estado: productoExistente.estado,
         rating: productoExistente.rating,
-      });
+      })
     }
-  }, [productoExistente, esEdicion]);
+  }, [productoExistente, esEdicion])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
 
     if (esEdicion) {
       actualizar(
         { id: Number(id), body: form },
         { onSuccess: () => navigate("/admin/productos") },
-      );
+      )
     } else {
-      crear(form, { onSuccess: () => navigate("/admin/productos") });
+      crear(form, { onSuccess: () => navigate("/admin/productos") })
     }
-  };
+  }
 
   if (esEdicion && loadingProducto)
     return (
       <div className="flex items-center justify-center min-h-screen bg-gray-900">
-        <Spinner size="xl" />
+        <Loader size="xl" showText={false} />
       </div>
-    );
+    )
   if (loadingCategorias)
     return (
       <div className="flex items-center justify-center min-h-screen bg-gray-900">
-        <Spinner size="xl" />
+        <Loader size="xl" showText={false} />
       </div>
-    );
+    )
 
   return (
     <div className="min-h-screen p-6 bg-gray-900">
@@ -93,38 +87,19 @@ export default function ProductoFormPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {/* Nombre */}
           <div>
-            <Label
-              htmlFor="nombre"
-              className="block mb-1 text-gray-200"
-            >
-              Nombre
-            </Label>
-            <TextInput
+            <Label htmlFor="nombre" dark>Nombre</Label>
+            <Input
               id="nombre"
               value={form.nombre}
               onChange={(e) => setForm({ ...form, nombre: e.target.value })}
               required
-              theme={{
-                field: {
-                  input: {
-                    colors: {
-                      gray:
-                        "bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500",
-                    },
-                  },
-                },
-              }}
+              dark
             />
           </div>
 
           {/* Categoría */}
           <div>
-            <Label
-              htmlFor="categoria"
-              className="block mb-1 text-gray-200"
-            >
-              Categoría
-            </Label>
+            <Label htmlFor="categoria" dark>Categoría</Label>
             <Select
               id="categoria"
               value={form.idCategoria}
@@ -132,20 +107,9 @@ export default function ProductoFormPage() {
                 setForm({ ...form, idCategoria: Number(e.target.value) })
               }
               required
-              theme={{
-                field: {
-                  select: {
-                    colors: {
-                      gray:
-                        "bg-gray-700 border-gray-600 text-white focus:border-cyan-500 focus:ring-cyan-500",
-                    },
-                  },
-                },
-              }}
+              dark
             >
-              <option value={0} disabled>
-                Seleccioná una categoría
-              </option>
+              <option value={0} disabled>Seleccioná una categoría</option>
               {categorias?.map((cat) => (
                 <option key={cat.idCategoria} value={cat.idCategoria}>
                   {cat.nombre}
@@ -156,37 +120,21 @@ export default function ProductoFormPage() {
 
           {/* Descripción corta */}
           <div>
-            <Label
-              htmlFor="descCorta"
-              className="block mb-1 text-gray-200"
-            >
-              Descripción corta
-            </Label>
-            <TextInput
+            <Label htmlFor="descCorta" dark>Descripción corta</Label>
+            <Input
               id="descCorta"
               value={form.descripcionCorta}
               onChange={(e) =>
                 setForm({ ...form, descripcionCorta: e.target.value })
               }
               placeholder="Texto breve para listados"
-              theme={{
-                field: {
-                  input: {
-                    colors: {
-                      gray:
-                        "bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500",
-                    },
-                  },
-                },
-              }}
+              dark
             />
           </div>
 
           {/* Descripción larga */}
           <div>
-            <Label htmlFor="desc" className="block mb-1 text-gray-200">
-              Descripción
-            </Label>
+            <Label htmlFor="desc" dark>Descripción</Label>
             <Textarea
               id="desc"
               rows={4}
@@ -195,29 +143,18 @@ export default function ProductoFormPage() {
                 setForm({ ...form, descripcion: e.target.value })
               }
               placeholder="Descripción completa del producto"
-              className="text-white placeholder-gray-400 bg-gray-700 border-gray-600 focus:border-cyan-500 focus:ring-cyan-500"
+              dark
             />
           </div>
 
           {/* Estado */}
           <div>
-            <Label htmlFor="estado" className="block mb-1 text-gray-200">
-              Estado
-            </Label>
+            <Label htmlFor="estado" dark>Estado</Label>
             <Select
               id="estado"
               value={form.estado}
               onChange={(e) => setForm({ ...form, estado: e.target.value })}
-              theme={{
-                field: {
-                  select: {
-                    colors: {
-                      gray:
-                        "bg-gray-700 border-gray-600 text-white focus:border-cyan-500 focus:ring-cyan-500",
-                    },
-                  },
-                },
-              }}
+              dark
             >
               <option value="Borrador">Borrador</option>
               <option value="Activo">Activo</option>
@@ -231,20 +168,19 @@ export default function ProductoFormPage() {
             label="Producto destacado (aparece en home)"
             checked={form.destacado}
             onChange={(val) => setForm({ ...form, destacado: val })}
+            dark
           />
 
           {/* Rating */}
           <div>
-            <Label htmlFor="rating" className="block mb-1 text-gray-200">
-              Rating
-            </Label>
+            <Label htmlFor="rating" dark>Rating</Label>
             <select
               id="rating"
               value={form.rating}
               onChange={(e) =>
                 setForm({ ...form, rating: Number(e.target.value) })
               }
-              className="rounded-lg border border-gray-600 bg-gray-700 p-2.5 text-white focus:border-cyan-500 focus:ring-cyan-500"
+              className="rounded-lg border border-gray-600 bg-gray-700 p-2.5 text-white focus:border-purple-500 focus:ring-purple-500"
             >
               <option value={0}>0</option>
               <option value={1}>1</option>
@@ -265,7 +201,7 @@ export default function ProductoFormPage() {
                   : "Crear producto"}
             </Button>
             <Button
-              color="gray"
+              variant="gray"
               type="button"
               onClick={() => navigate("/admin/productos")}
             >
@@ -275,5 +211,5 @@ export default function ProductoFormPage() {
         </form>
       </div>
     </div>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { Carousel } from "flowbite-react";
+import Carousel from "../ui/Carousel/Carousel"
 
 export default function ProductoGaleria({ imagenes, nombre }) {
   return (
@@ -12,5 +12,5 @@ export default function ProductoGaleria({ imagenes, nombre }) {
         />
       ))}
     </Carousel>
-  );
+  )
 }

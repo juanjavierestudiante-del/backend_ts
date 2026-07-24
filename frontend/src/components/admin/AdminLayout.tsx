@@ -1,42 +1,43 @@
-// Layout del admin con Sidebar de Flowbite React 0.12.x
-// En 0.12 los subcomponentes se importan por separado:
-// SidebarItem, SidebarItems, SidebarItemGroup, SidebarLogo
-
-import { Sidebar, SidebarItem, SidebarItems, SidebarItemGroup, SidebarLogo } from 'flowbite-react';
-import { useNavigate, useLocation, Outlet } from 'react-router-dom';
+import Sidebar from '../ui/Sidebar/Sidebar'
+import SidebarItem from '../ui/Sidebar/SidebarItem'
+import SidebarItems from '../ui/Sidebar/SidebarItems'
+import SidebarItemGroup from '../ui/Sidebar/SidebarItemGroup'
+import SidebarLogo from '../ui/Sidebar/SidebarLogo'
+import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import {
   HiChartPie,
   HiShoppingBag,
   HiTag,
   HiCube,
   HiLogout,
-} from 'react-icons/hi';
-import { useAuthStore } from '../../store/auth.store';
+} from 'react-icons/hi'
+import { useAuthStore } from '../../store/auth.store'
 
 export default function AdminLayout() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { usuario, logout } = useAuthStore();
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { usuario, logout } = useAuthStore()
 
-  const isActive = (path: string) => location.pathname.startsWith(path);
+  const isActive = (path: string) => location.pathname.startsWith(path)
 
   const handleLogout = () => {
-    logout();
-    navigate('/admin/login');
-  };
+    logout()
+    navigate('/admin/login')
+  }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-
-      {/* SIDEBAR — subcomponentes importados por separado en 0.12.x */}
+    <div className="flex min-h-screen bg-gray-900">
       <Sidebar className="sticky top-0 h-screen">
-        <SidebarLogo href="/admin/dashboard" img='https://res.cloudinary.com/dslh6rwix/image/upload/q_auto/f_auto/v1780528934/logo_eolnrp.png' imgAlt="Trinity Party">
+        <SidebarLogo
+          href="/admin/dashboard"
+          img="https://res.cloudinary.com/dslh6rwix/image/upload/q_auto/f_auto/v1780528934/logo_eolnrp.png"
+          imgAlt="Trinity Party"
+        >
           Trinity Party
         </SidebarLogo>
 
         <SidebarItems>
           <SidebarItemGroup>
-
             <SidebarItem
               icon={HiChartPie}
               active={isActive('/admin/dashboard')}
@@ -72,19 +73,17 @@ export default function AdminLayout() {
             >
               Inventario
             </SidebarItem>
-
           </SidebarItemGroup>
 
-          {/* Usuario + logout al fondo */}
           <SidebarItemGroup>
-            <div className="px-3 py-2 text-sm text-gray-600">
-              <p className="font-medium">{usuario?.nombre}</p>
-              <p className="text-xs text-gray-400">{usuario?.rol}</p>
+            <div className="px-3 py-2 text-sm text-gray-400">
+              <p className="font-medium text-gray-200">{usuario?.nombre}</p>
+              <p className="text-xs">{usuario?.rol}</p>
             </div>
             <SidebarItem
               icon={HiLogout}
               onClick={handleLogout}
-              className="text-red-500 cursor-pointer"
+              className="text-red-400 cursor-pointer hover:text-red-300"
             >
               Cerrar sesión
             </SidebarItem>
@@ -92,12 +91,9 @@ export default function AdminLayout() {
         </SidebarItems>
       </Sidebar>
 
-      {/* CONTENIDO — Outlet renderiza la página hija */}
       <main className="flex-1 p-6 overflow-auto">
         <Outlet />
       </main>
-
     </div>
-  );
+  )
 }
-

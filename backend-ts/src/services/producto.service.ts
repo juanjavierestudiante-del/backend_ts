@@ -34,6 +34,8 @@ export const obtenerPorId = async (idProducto: number | string) => {
   if (!producto) {
     throw new AppError('Producto no encontrado', 404);
   }
+
+console.log(producto?.rating);
   return producto;
 };
 

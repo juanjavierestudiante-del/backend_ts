@@ -1,137 +1,116 @@
-// Selector de atributos para una variante.
-// Permite:
-// 1. Ver qué atributos tiene la variante actualmente
-// 2. Asignar un valor existente (ej: Color → Rojo)
-// 3. Crear un valor nuevo dentro de un atributo (ej: Color → "Turquesa")
-// 4. Crear un atributo completamente nuevo (ej: "Acabado")
-// 5. Quitar un atributo de la variante
-
-import { useState } from 'react';
-import { Badge, Button, Select, TextInput, Label } from 'flowbite-react';
-import { HiPlus, HiX, HiChevronDown } from 'react-icons/hi';
+import { useState } from 'react'
+import { HiPlus, HiX } from 'react-icons/hi'
 import {
   useAtributos,
   useCrearAtributo,
   useCrearValorAtributo,
   useAsignarAtributo,
   useQuitarAtributo,
-} from '../../hooks/admin/useAtributos';
+} from '../../hooks/admin/useAtributos'
+import Badge from '../ui/Badge/Badge'
+import Button from '../ui/Button/Button'
+import Select from '../ui/Select/Select'
+import Input from '../ui/Input/Input'
+import Label from '../ui/Label/Label'
 
 interface AtributoAsignado {
-  idValor: number;
+  idValor: number
   valorAtributo: {
-    valor: string;
-    atributo: { nombre: string };
-  };
+    valor: string
+    atributo: { nombre: string }
+  }
 }
 
 interface Props {
-  idVariante: number;
-  idProducto: number;
-  atributosAsignados: AtributoAsignado[];
+  idVariante: number
+  idProducto: number
+  atributosAsignados: AtributoAsignado[]
 }
 
 export default function AtributoSelector({ idVariante, idProducto, atributosAsignados }: Props) {
-  const { data: atributos } = useAtributos();
-  const { mutate: asignar } = useAsignarAtributo(idProducto);
-  const { mutate: quitar } = useQuitarAtributo(idProducto);
-  const { mutate: crearAtributo, isPending: creandoAtributo } = useCrearAtributo();
-  const { mutate: crearValor, isPending: creandoValor } = useCrearValorAtributo();
+  const { data: atributos } = useAtributos()
+  const { mutate: asignar } = useAsignarAtributo(idProducto)
+  const { mutate: quitar } = useQuitarAtributo(idProducto)
+  const { mutate: crearAtributo, isPending: creandoAtributo } = useCrearAtributo()
+  const { mutate: crearValor, isPending: creandoValor } = useCrearValorAtributo()
 
-  // Para el select de atributo/valor existente
-  const [idAtributoSeleccionado, setIdAtributoSeleccionado] = useState<number | ''>('');
-  const [idValorSeleccionado, setIdValorSeleccionado] = useState<number | ''>('');
+  const [idAtributoSeleccionado, setIdAtributoSeleccionado] = useState<number | ''>('')
+  const [idValorSeleccionado, setIdValorSeleccionado] = useState<number | ''>('')
+  const [nuevoValor, setNuevoValor] = useState('')
+  const [mostrarNuevoValor, setMostrarNuevoValor] = useState(false)
+  const [nuevoAtributo, setNuevoAtributo] = useState('')
+  const [mostrarNuevoAtributo, setMostrarNuevoAtributo] = useState(false)
 
-  // Para crear valor nuevo en atributo existente
-  const [nuevoValor, setNuevoValor] = useState('');
-  const [mostrarNuevoValor, setMostrarNuevoValor] = useState(false);
-
-  // Para crear atributo completamente nuevo
-  const [nuevoAtributo, setNuevoAtributo] = useState('');
-  const [mostrarNuevoAtributo, setMostrarNuevoAtributo] = useState(false);
-
-  // IDs de atributos ya asignados a esta variante (para no duplicar)
-  const idsAsignados = atributosAsignados.map((a) => a.idValor);
-
-  // Atributo seleccionado actualmente (para mostrar sus valores)
+  const idsAsignados = atributosAsignados.map((a) => a.idValor)
   const atributoActual = atributos?.find(
     (a) => a.idAtributo === Number(idAtributoSeleccionado)
-  );
-
-  // Valores del atributo seleccionado que NO están asignados todavía
+  )
   const valoresDisponibles = atributoActual?.valores.filter(
     (v) => !idsAsignados.includes(v.idValor)
-  );
+  )
 
   const handleAsignar = () => {
-    if (!idValorSeleccionado) return;
-    asignar({ idVariante, idValor: Number(idValorSeleccionado) });
-    // Limpia los selects después de asignar
-    setIdValorSeleccionado('');
-    setIdAtributoSeleccionado('');
-  };
+    if (!idValorSeleccionado) return
+    asignar({ idVariante, idValor: Number(idValorSeleccionado) })
+    setIdValorSeleccionado('')
+    setIdAtributoSeleccionado('')
+  }
 
   const handleCrearValor = () => {
-    if (!nuevoValor.trim() || !idAtributoSeleccionado) return;
+    if (!nuevoValor.trim() || !idAtributoSeleccionado) return
     crearValor(
       { idAtributo: Number(idAtributoSeleccionado), valor: nuevoValor.trim() },
       {
         onSuccess: (valorCreado) => {
-          // Asigna automáticamente el valor recién creado a la variante
-          asignar({ idVariante, idValor: valorCreado.idValor });
-          setNuevoValor('');
-          setMostrarNuevoValor(false);
+          asignar({ idVariante, idValor: valorCreado.idValor })
+          setNuevoValor('')
+          setMostrarNuevoValor(false)
         },
       }
-    );
-  };
+    )
+  }
 
   const handleCrearAtributo = () => {
-    if (!nuevoAtributo.trim()) return;
+    if (!nuevoAtributo.trim()) return
     crearAtributo(nuevoAtributo.trim(), {
       onSuccess: () => {
-        setNuevoAtributo('');
-        setMostrarNuevoAtributo(false);
+        setNuevoAtributo('')
+        setMostrarNuevoAtributo(false)
       },
-    });
-  };
+    })
+  }
 
   return (
     <div className="mt-2">
-
-      {/* Atributos ya asignados a la variante */}
       <div className="flex flex-wrap gap-1 mb-3">
         {atributosAsignados.length === 0 && (
-          <p className="text-xs text-gray-400">Sin atributos asignados</p>
+          <p className="text-xs text-gray-500">Sin atributos asignados</p>
         )}
         {atributosAsignados.map((a) => (
-          <Badge key={a.idValor} color="indigo" className="flex items-center gap-1 pr-1">
+          <Badge key={a.idValor} variant="indigo" className="flex items-center gap-1 pr-1">
             <span>{a.valorAtributo.atributo.nombre}: {a.valorAtributo.valor}</span>
-            {/* Botón para quitar el atributo */}
             <button
               onClick={() => quitar({ idVariante, idValor: a.idValor })}
               className="ml-1 hover:text-red-400"
             >
-              <HiX className="h-3 w-3" />
+              <HiX className="w-3 h-3" />
             </button>
           </Badge>
         ))}
       </div>
 
-      {/* Selector: atributo existente → valor existente */}
-      <div className="flex gap-2 items-end flex-wrap">
-
-        {/* Select de atributo */}
+      <div className="flex flex-wrap items-end gap-2">
         <div className="flex-1 min-w-32">
-          <Label className="text-xs mb-1 block">Atributo</Label>
+          <Label className="block mb-1 text-xs" dark>Atributo</Label>
           <Select
             sizing="sm"
             value={idAtributoSeleccionado}
-            onChange={(e) => {
-              setIdAtributoSeleccionado(Number(e.target.value) || '');
-              setIdValorSeleccionado('');
-              setMostrarNuevoValor(false);
+            onChange={(e : React.ChangeEvent<HTMLSelectElement>) => {
+              setIdAtributoSeleccionado(Number(e.target.value) || '')
+              setIdValorSeleccionado('')
+              setMostrarNuevoValor(false)
             }}
+            dark
           >
             <option value="">Seleccionar...</option>
             {atributos?.map((a) => (
@@ -140,14 +119,14 @@ export default function AtributoSelector({ idVariante, idProducto, atributosAsig
           </Select>
         </div>
 
-        {/* Select de valor — solo si hay atributo seleccionado */}
         {idAtributoSeleccionado && !mostrarNuevoValor && (
           <div className="flex-1 min-w-32">
-            <Label className="text-xs mb-1 block">Valor</Label>
+            <Label className="block mb-1 text-xs" dark>Valor</Label>
             <Select
               sizing="sm"
               value={idValorSeleccionado}
-              onChange={(e) => setIdValorSeleccionado(Number(e.target.value) || '')}
+              onChange={(e : React.ChangeEvent<HTMLSelectElement>) => setIdValorSeleccionado(Number(e.target.value) || '')}
+              dark
             >
               <option value="">Seleccionar...</option>
               {valoresDisponibles?.map((v) => (
@@ -157,87 +136,79 @@ export default function AtributoSelector({ idVariante, idProducto, atributosAsig
           </div>
         )}
 
-        {/* Botón asignar */}
         {idValorSeleccionado && (
           <Button size="xs" onClick={handleAsignar}>
-            <HiPlus className="mr-1 h-3 w-3" />
+            <HiPlus className="w-3 h-3 mr-1" />
             Asignar
           </Button>
         )}
-
       </div>
 
-      {/* Opciones secundarias si hay atributo seleccionado */}
       {idAtributoSeleccionado && (
-        <div className="mt-2 flex gap-2 flex-wrap">
-
-          {/* Crear valor nuevo en el atributo seleccionado */}
+        <div className="flex flex-wrap gap-2 mt-2">
           {!mostrarNuevoValor ? (
             <button
               onClick={() => setMostrarNuevoValor(true)}
-              className="text-xs text-blue-600 hover:underline flex items-center gap-1"
+              className="flex items-center gap-1 text-xs text-purple-400 hover:underline"
             >
-              <HiPlus className="h-3 w-3" />
+              <HiPlus className="w-3 h-3" />
               Nuevo valor en "{atributoActual?.nombre}"
             </button>
           ) : (
-            <div className="flex gap-2 items-center">
-              <TextInput
+            <div className="flex items-center gap-2">
+              <Input
                 sizing="sm"
                 placeholder={`Nuevo valor (ej: Turquesa)`}
                 value={nuevoValor}
-                onChange={(e) => setNuevoValor(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleCrearValor()}
+                onChange={(e : React.ChangeEvent<HTMLInputElement>) => setNuevoValor(e.target.value)}
+                onKeyDown={(e : React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleCrearValor()}
+                dark
               />
               <Button size="xs" onClick={handleCrearValor} disabled={creandoValor}>
                 {creandoValor ? '...' : 'Crear y asignar'}
               </Button>
               <button
-                onClick={() => { setMostrarNuevoValor(false); setNuevoValor(''); }}
-                className="text-xs text-gray-400 hover:text-gray-600"
+                onClick={() => { setMostrarNuevoValor(false); setNuevoValor('') }}
+                className="text-xs text-gray-500 hover:text-gray-300"
               >
                 Cancelar
               </button>
             </div>
           )}
-
         </div>
       )}
 
-      {/* Crear atributo completamente nuevo */}
-      <div className="mt-3 border-t pt-3">
+      <div className="pt-3 mt-3 border-t border-gray-700">
         {!mostrarNuevoAtributo ? (
           <button
             onClick={() => setMostrarNuevoAtributo(true)}
-            className="text-xs text-gray-500 hover:text-blue-600 flex items-center gap-1"
+            className="flex items-center gap-1 text-xs text-gray-400 hover:text-purple-400"
           >
-            <HiPlus className="h-3 w-3" />
+            <HiPlus className="w-3 h-3" />
             Crear atributo nuevo (ej: "Acabado", "Fragancia")
           </button>
         ) : (
-          <div className="flex gap-2 items-center">
-            <TextInput
+          <div className="flex items-center gap-2">
+            <Input
               sizing="sm"
               placeholder="Nombre del atributo (ej: Acabado)"
               value={nuevoAtributo}
-              onChange={(e) => setNuevoAtributo(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleCrearAtributo()}
+              onChange={(e : React.ChangeEvent<HTMLInputElement>) => setNuevoAtributo(e.target.value)}
+              onKeyDown={(e : React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleCrearAtributo()}
+              dark
             />
             <Button size="xs" onClick={handleCrearAtributo} disabled={creandoAtributo}>
               {creandoAtributo ? '...' : 'Crear atributo'}
             </Button>
             <button
-              onClick={() => { setMostrarNuevoAtributo(false); setNuevoAtributo(''); }}
-              className="text-xs text-gray-400 hover:text-gray-600"
+              onClick={() => { setMostrarNuevoAtributo(false); setNuevoAtributo('') }}
+              className="text-xs text-gray-500 hover:text-gray-300"
             >
               Cancelar
             </button>
           </div>
         )}
       </div>
-
     </div>
-  );
+  )
 }
-
-

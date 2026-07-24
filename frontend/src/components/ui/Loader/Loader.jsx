@@ -1,20 +1,34 @@
 const SIZE_MAP = {
-  sm: "w-8 h-8",
-  md: "w-12 h-12",
-  lg: "w-16 h-16",
-};
+  xs: 'w-4 h-4',
+  sm: 'w-6 h-6',
+  md: 'w-8 h-8',
+  lg: 'w-12 h-12',
+  xl: 'w-16 h-16',
+}
 
-export default function Loader({
-  size = "lg",
-  text = "Cargando...",
-  className = "",
-}) {
-  const sz = SIZE_MAP[size] || SIZE_MAP.lg;
+const TEXT_SIZE_MAP = {
+  xs: 'text-xs',
+  sm: 'text-xs',
+  md: 'text-sm',
+  lg: 'text-sm',
+  xl: 'text-base',
+}
+
+export default function Loader(props) {
+  const {
+    size = 'lg',
+    text = 'Cargando...',
+    className = '',
+    showText = true,
+  } = props
+
+  const sz = SIZE_MAP[size] || SIZE_MAP.lg
+  const txtSz = TEXT_SIZE_MAP[size] || TEXT_SIZE_MAP.lg
 
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 ${className}`}>
+    <div className={`flex flex-col items-center justify-center gap-2 ${className}`}>
       <svg
-        className={`${sz} animate-spin text-violet-600`}
+        className={`${sz} animate-spin text-purple-600`}
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
@@ -27,7 +41,6 @@ export default function Loader({
           stroke="currentColor"
           strokeWidth="4"
         />
-
         <path
           className="opacity-100"
           fill="currentColor"
@@ -35,9 +48,11 @@ export default function Loader({
         />
       </svg>
 
-      <p className="text-sm font-medium text-gray-600 animate-pulse">
-        {text}
-      </p>
+      {showText && text && (
+        <p className={`${txtSz} font-medium text-gray-500 animate-pulse`}>
+          {text}
+        </p>
+      )}
     </div>
-  );
+  )
 }

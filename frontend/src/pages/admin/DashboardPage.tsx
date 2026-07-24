@@ -1,60 +1,52 @@
-// Dashboard básico para confirmar que el login y el layout funcionan.
-
-import { Card } from 'flowbite-react';
-import { HiShoppingBag, HiCube, HiExclamation } from 'react-icons/hi';
-import { useAuthStore } from '../../store/auth.store';
+import { HiShoppingBag, HiCube, HiExclamation } from 'react-icons/hi'
+import { useAuthStore } from '../../store/auth.store'
+import Card from '../../components/ui/Card/Card'
 
 export default function DashboardPage() {
-  const usuario = useAuthStore((state) => state.usuario);
+  const usuario = useAuthStore((state) => state.usuario)
 
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-bold text-gray-800">Dashboard</h1>
-      <p className="mb-6 text-gray-500">Bienvenido, {usuario?.nombre}</p>
+      <h1 className="mb-1 text-2xl font-bold text-gray-100">Dashboard</h1>
+      <p className="mb-6 text-gray-400">Bienvenido, {usuario?.nombre}</p>
 
-      {/* Cards de resumen — por ahora con datos estáticos */}
-      {/* Después los conectamos a los endpoints reales */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-
-        <Card>
+        <Card className="bg-gray-800 border-gray-700" hover={false}>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <HiShoppingBag className="text-2xl text-blue-600" />
+            <div className="p-3 bg-purple-900/50 rounded-lg">
+              <HiShoppingBag className="text-2xl text-purple-400" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Productos activos</p>
-              <p className="text-2xl font-bold">—</p>
+              <p className="text-sm text-gray-400">Productos activos</p>
+              <p className="text-2xl font-bold text-gray-100">—</p>
             </div>
           </div>
         </Card>
 
-        <Card>
+        <Card className="bg-gray-800 border-gray-700" hover={false}>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-green-100 rounded-lg">
-              <HiCube className="text-2xl text-green-600" />
+            <div className="p-3 bg-green-900/50 rounded-lg">
+              <HiCube className="text-2xl text-green-400" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Variantes en stock</p>
-              <p className="text-2xl font-bold">—</p>
+              <p className="text-sm text-gray-400">Variantes en stock</p>
+              <p className="text-2xl font-bold text-gray-100">—</p>
             </div>
           </div>
         </Card>
 
-        <Card>
+        <Card className="bg-gray-800 border-gray-700" hover={false}>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-red-100 rounded-lg">
-              <HiExclamation className="text-2xl text-red-600" />
+            <div className="p-3 bg-red-900/50 rounded-lg">
+              <HiExclamation className="text-2xl text-red-400" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Bajo stock</p>
-              <p className="text-2xl font-bold">—</p>
+              <p className="text-sm text-gray-400">Bajo stock</p>
+              <p className="text-2xl font-bold text-gray-100">—</p>
             </div>
           </div>
         </Card>
-
       </div>
     </div>
-  );
+  )
 }
-
-
