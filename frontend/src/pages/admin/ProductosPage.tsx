@@ -27,7 +27,7 @@ export default function ProductosPage() {
   };
 
   if (isLoading) return (
-    <div className="flex justify-center items-center h-64">
+    <div className="flex items-center justify-center h-64">
       <Spinner size="xl" />
     </div>
   );
@@ -36,10 +36,10 @@ export default function ProductosPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Productos</h1>
         <Button onClick={() => navigate('/admin/productos/nuevo')}>
-          <HiPlus className="mr-2 h-4 w-4" />
+          <HiPlus className="w-4 h-4 mr-2" />
           Nuevo producto
         </Button>
       </div>
@@ -82,7 +82,7 @@ export default function ProductosPage() {
                       color="light"
                       onClick={() => navigate(`/admin/productos/${producto.idProducto}/editar`)}
                     >
-                      <HiPencil className="mr-1 h-3 w-3" />
+                      <HiPencil className="w-3 h-3 mr-1" />
                       Editar
                     </Button>
                     <Button
@@ -90,7 +90,7 @@ export default function ProductosPage() {
                       color="failure"
                       onClick={() => handleEliminar(producto.idProducto, producto.nombre)}
                     >
-                      <HiTrash className="mr-1 h-3 w-3" />
+                      <HiTrash className="w-3 h-3 mr-1" />
                       Eliminar
                     </Button>
                   </div>
@@ -103,7 +103,7 @@ export default function ProductosPage() {
       </div>
 
       {productos?.length === 0 && (
-        <p className="text-center text-gray-400 py-12">No hay productos todavía.</p>
+        <p className="py-12 text-center text-gray-400">No hay productos todavía.</p>
       )}
     </div>
   );

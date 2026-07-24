@@ -61,4 +61,5 @@ export interface Producto {
   variantes: Variante[];
   categoria: Categoria;
   estado: 'Activo' | 'Inactivo' | 'Borrador' | 'Descontinuado';
+  rating:number // agregamos rating
 }

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useProductos } from "../../hooks/useCatalogo";
-import ProductoCard from "../../components/Producto/ProductoCard";
+//antigua vercion 
+// import ProductoCard from "../../components/Producto/ProductoCard";
+import ProductoCard from "../../components/tienda/ProductCardVidrio"; 
 import MenuCategorias from "../../components/Categoria/MenuCategorias";
 import BuscadorProductos from "../../components/Producto/BuscadorProductos";
 

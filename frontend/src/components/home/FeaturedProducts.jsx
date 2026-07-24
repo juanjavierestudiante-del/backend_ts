@@ -1,39 +1,31 @@
-// se quieta prueva
-//import { products } from "../../data/products";
-import ProductCard from "../tienda/ProductCard";
-//react
-import { useEffect, useState } from "react";
-// importamos productos desde la api
-import { obtProductos } from "../../services/api";
+import ProductCard from "../tienda/ProductCardVidrio";
+import { useProductos } from "../../hooks/useCatalogo";
 
 export default function FeaturedProducts() {
-  const [products, setProducts] = useState([]);
+  const {
+    data: productos = [],
+    isLoading,
+    isError,
+  } = useProductos();
 
-  useEffect(() => {
-    const cargarProductos = async () => {
-      try {
-        const data = await obtProductos();
-        setProducts(data);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        // no-op
-      }
-    };
+  
 
-    cargarProductos();
-  }, []);
+  const featured = productos.slice(0, 3);
 
-  const featured = products.slice(0, 3);
+  console.log("productos destacados", productos);
 
   return (
-    <section className="py-16 px-4 max-w-7xl mx-auto">
-      <h2 className="text-3xl font-black text-center mb-12 text-gray-800">
+    <section className="px-4 py-16 mx-auto max-w-7xl">
+      <h2 className="mb-12 text-3xl font-black text-center text-gray-800">
         PRODUCTOS DESTACADOS
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {featured.map((product) => (
-          <ProductCard key={product.id} product={product} />
+
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        {featured.map((producto) => (
+          <ProductCard
+            key={producto.idProducto}
+            producto={producto}
+          />
         ))}
       </div>
     </section>

@@ -9,17 +9,17 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-1">Dashboard</h1>
-      <p className="text-gray-500 mb-6">Bienvenido, {usuario?.nombre}</p>
+      <h1 className="mb-1 text-2xl font-bold text-gray-800">Dashboard</h1>
+      <p className="mb-6 text-gray-500">Bienvenido, {usuario?.nombre}</p>
 
       {/* Cards de resumen — por ahora con datos estáticos */}
       {/* Después los conectamos a los endpoints reales */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 
         <Card>
           <div className="flex items-center gap-4">
             <div className="p-3 bg-blue-100 rounded-lg">
-              <HiShoppingBag className="text-blue-600 text-2xl" />
+              <HiShoppingBag className="text-2xl text-blue-600" />
             </div>
             <div>
               <p className="text-sm text-gray-500">Productos activos</p>
@@ -31,7 +31,7 @@ export default function DashboardPage() {
         <Card>
           <div className="flex items-center gap-4">
             <div className="p-3 bg-green-100 rounded-lg">
-              <HiCube className="text-green-600 text-2xl" />
+              <HiCube className="text-2xl text-green-600" />
             </div>
             <div>
               <p className="text-sm text-gray-500">Variantes en stock</p>
@@ -43,7 +43,7 @@ export default function DashboardPage() {
         <Card>
           <div className="flex items-center gap-4">
             <div className="p-3 bg-red-100 rounded-lg">
-              <HiExclamation className="text-red-600 text-2xl" />
+              <HiExclamation className="text-2xl text-red-600" />
             </div>
             <div>
               <p className="text-sm text-gray-500">Bajo stock</p>

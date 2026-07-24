@@ -29,8 +29,8 @@ export default function AdminLayout() {
     <div className="flex min-h-screen bg-gray-50">
 
       {/* SIDEBAR — subcomponentes importados por separado en 0.12.x */}
-      <Sidebar className="h-screen sticky top-0">
-        <SidebarLogo href="/admin/dashboard" imgAlt="Trinity Party">
+      <Sidebar className="sticky top-0 h-screen">
+        <SidebarLogo href="/admin/dashboard" img='https://res.cloudinary.com/dslh6rwix/image/upload/q_auto/f_auto/v1780528934/logo_eolnrp.png' imgAlt="Trinity Party">
           Trinity Party
         </SidebarLogo>
 
@@ -84,7 +84,7 @@ export default function AdminLayout() {
             <SidebarItem
               icon={HiLogout}
               onClick={handleLogout}
-              className="cursor-pointer text-red-500"
+              className="text-red-500 cursor-pointer"
             >
               Cerrar sesión
             </SidebarItem>

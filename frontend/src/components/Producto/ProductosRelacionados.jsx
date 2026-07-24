@@ -1,4 +1,4 @@
-import ProductCard from "../tienda/ProductCard";
+import ProductCard from "../tienda/ProductCardVidrio";
 
 export default function ProductosRelacionados({ productos }) {
   if (!productos || productos.length === 0) return null;

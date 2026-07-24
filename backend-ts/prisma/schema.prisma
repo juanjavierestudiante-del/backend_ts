@@ -125,6 +125,7 @@ model Producto {
   idCategoria        Int      @map("id_categoria")
   nombre             String   @db.VarChar(150)
   slug               String   @unique @db.VarChar(180)
+  rating             Decimal  @default(4.0) @db.Decimal(2, 1)//agregando rating promedio de 1 a 5
   descripcionCorta   String?  @map("descripcion_corta") @db.VarChar(255)
   descripcion        String?  @db.Text
   destacado          Boolean  @default(false)

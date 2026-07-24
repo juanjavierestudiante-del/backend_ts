@@ -18,6 +18,7 @@ export const crearProducto = async (body: {
   descripcion?: string;
   destacado?: boolean;
   estado?: string;
+  rating?: number;
 }): Promise<Producto> => {
   const { data } = await adminApi.post('/admin/productos', body);
   return data;
