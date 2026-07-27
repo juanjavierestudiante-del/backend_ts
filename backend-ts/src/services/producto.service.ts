@@ -49,11 +49,18 @@ export const obtenerPorSlug = async (slug: string) => {
 
 export const crear = (datos: CrearProductoInput) => {
   const slug = generarSlug(datos.nombre);
+
+  const { idCategoria, ...resto } = datos;
+
   return productoRepository.create({
-    ...datos,
+    ...resto,
     slug,
-    categoria: { connect: { idCategoria: datos.idCategoria } },
-  } as Prisma.ProductoCreateInput);
+    categoria: {
+      connect: {
+        idCategoria,
+      },
+    },
+  });
 };
 
 export const actualizar = async (idProducto: number | string, datos: ActualizarProductoInput) => {
