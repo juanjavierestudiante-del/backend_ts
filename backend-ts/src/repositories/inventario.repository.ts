@@ -11,7 +11,7 @@ export const upsert = (idVariante: number | string, data: Prisma.InventarioUpdat
   return prisma.inventario.upsert({
     where: { idVariante: Number(idVariante) },
     update: data,
-    create: { idVariante: Number(idVariante), ...(data as Prisma.InventarioCreateInput) },
+    create: { variante: { connect: { idVariante: Number(idVariante) } }, stockActual: 0, stockMinimo: 0 },
   });
 };
 

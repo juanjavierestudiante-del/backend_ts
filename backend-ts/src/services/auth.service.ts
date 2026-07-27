@@ -21,9 +21,9 @@ export const login = async ({ email, password }: LoginInput) => {
   }
 
   const token = jwt.sign(
-    { id_usuario: usuario.idUsuario, email: usuario.email, rol: usuario.rol },
+    { id_usuario: usuario.id_usuario, email: usuario.email, rol: usuario.rol },
     env.jwt.secret,
-    { expiresIn: env.jwt.expiresIn }
+    { expiresIn: env.jwt.expiresIn as any }
   );
 
   const { password: _omit, ...usuarioSinPassword } = usuario;
