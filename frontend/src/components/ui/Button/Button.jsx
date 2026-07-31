@@ -1,7 +1,7 @@
 import Loader from '../Loader/Loader'
 
 const VARIANT_CLASSES = {
-  primary: 'bg-purple-600 text-white hover:bg-purple-700',
+  primary: 'bg-primary text-white hover:bg-primary-dark',
   secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-200',
   success: 'bg-green-600 text-white hover:bg-green-700',
   danger: 'bg-red-600 text-white hover:bg-red-700',
@@ -35,7 +35,7 @@ export default function Button(props) {
   const variantClass = VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary
   const sizeClass = SIZE_CLASSES[size] || SIZE_CLASSES.md
 
-  const base = `inline-flex items-center justify-center rounded-md font-semibold transition-shadow transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed ${sizeClass}`
+  const base = `inline-flex items-center justify-center rounded-md font-semibold transition-shadow transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed ${sizeClass}`
 
   return (
     <button

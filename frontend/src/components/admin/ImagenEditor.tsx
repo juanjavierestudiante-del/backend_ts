@@ -48,7 +48,7 @@ export default function ImagenEditor({ idProducto, imagenes }: Props) {
             />
 
             {img.principal && (
-              <span className="absolute px-1 text-xs text-white bg-purple-600 rounded top-1 left-1">
+              <span className="absolute px-1 text-xs text-white bg-primary rounded top-1 left-1">
                 Principal
               </span>
             )}

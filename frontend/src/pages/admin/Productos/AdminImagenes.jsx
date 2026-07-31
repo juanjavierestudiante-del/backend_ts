@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { obtImagenesPorProducto, insertarImagen, borrarImagen } from "../../../services/api";
 import Button from "../../../components/ui/Button/Button";
+import StatusMessage from "../../../components/ui/StatusMessage/StatusMessage";
 
 export default function AdminImagenes() {
   const { id } = useParams();
@@ -19,7 +20,6 @@ export default function AdminImagenes() {
     try {
       const data = await obtImagenesPorProducto(id);
       setImagenes(data);
-      console.log("Imágenes cargadas:", data);
     } catch (error) {
       console.error(error);
     } finally {
@@ -69,70 +69,51 @@ export default function AdminImagenes() {
   };
 
   return (
-    <div style={{ padding: "32px 24px", fontFamily: "'Inter','Segoe UI',sans-serif", minHeight: "100vh" }}>
+    <div className="p-6 lg:p-8 min-h-screen bg-background font-body">
 
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "28px" }}>
+      <div className="flex items-center gap-4 mb-7">
         <button
           onClick={() => navigate("/admin/mostrar-productos")}
-          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#8b5cf6" }}
+          className="bg-transparent border-none cursor-pointer text-2xl text-primary hover:text-primary-dark transition-colors"
         >
           ←
         </button>
         <div>
-          <h1 style={{ margin: 0, fontSize: "24px", fontWeight: "700", color: "#3b1f6e", letterSpacing: "-0.02em" }}>
+          <h1 className="m-0 text-2xl font-bold text-ink tracking-tight">
             Administrar imágenes
           </h1>
-          <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#8b5cf6" }}>
+          <p className="mt-1 text-xs text-primary">
             Producto ID: {id} · {imagenes.length} imagen{imagenes.length !== 1 ? "es" : ""}
           </p>
         </div>
       </div>
 
       {/* Subir imagen */}
-      <div style={{
-        background: "rgba(30,10,60,0.75)",
-        backdropFilter: "blur(20px)",
-        borderRadius: "20px",
-        border: "1.5px solid rgba(139,92,246,0.35)",
-        boxShadow: "0 8px 32px rgba(109,40,217,0.18)",
-        padding: "24px",
-        marginBottom: "24px",
-      }}>
-        <p style={{ margin: "0 0 16px", fontSize: "14px", fontWeight: "700", color: "#c4b5fd", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+      <div className="bg-ink rounded-card border border-primary/20 shadow-lg p-6 mb-6">
+        <p className="m-0 mb-4 text-sm font-bold text-primary-light/70 uppercase tracking-wider">
           Subir nueva imagen
         </p>
 
-        <div style={{ display: "flex", gap: "16px", alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div className="flex gap-4 items-start flex-wrap">
 
           {/* Preview */}
-          <div style={{
-            width: "100px", height: "100px", borderRadius: "12px",
-            border: "2px dashed rgba(139,92,246,0.4)",
-            background: "rgba(109,40,217,0.1)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            overflow: "hidden", flexShrink: 0,
-          }}>
+          <div className="w-[100px] h-[100px] rounded-card border-2 border-dashed border-primary/35 bg-primary/10 flex items-center justify-center overflow-hidden shrink-0">
             {preview
-              ? <img src={preview} alt="preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              : <span style={{ fontSize: "28px" }}>🖼️</span>
+              ? <img src={preview} alt="preview" className="w-full h-full object-cover" />
+              : <span className="text-3xl">🖼️</span>
             }
           </div>
 
           {/* Controles */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <label style={{
-              display: "inline-block", padding: "9px 18px",
-              background: "rgba(109,40,217,0.25)", color: "#c4b5fd",
-              borderRadius: "10px", border: "1.5px solid rgba(139,92,246,0.35)",
-              fontSize: "13px", fontWeight: "600", cursor: "pointer",
-            }}>
+          <div className="flex flex-col gap-2.5">
+            <label className="inline-block px-4 py-2 bg-primary/20 text-primary-light rounded-lg border border-primary/25 text-[13px] font-semibold cursor-pointer">
               Elegir archivo
-              <input type="file" accept="image/*" onChange={handleArchivo} style={{ display: "none" }} />
+              <input type="file" accept="image/*" onChange={handleArchivo} className="hidden" />
             </label>
 
             {archivo && (
-              <span style={{ fontSize: "12px", color: "#a78bfa" }}>{archivo.name}</span>
+              <span className="text-xs text-primary/60">{archivo.name}</span>
             )}
 
             <Button
@@ -147,48 +128,29 @@ export default function AdminImagenes() {
       </div>
 
       {/* Galería */}
-      <div style={{
-        background: "rgba(30,10,60,0.75)",
-        backdropFilter: "blur(20px)",
-        borderRadius: "20px",
-        border: "1.5px solid rgba(139,92,246,0.35)",
-        boxShadow: "0 8px 32px rgba(109,40,217,0.18)",
-        padding: "24px",
-      }}>
-        <p style={{ margin: "0 0 20px", fontSize: "14px", fontWeight: "700", color: "#c4b5fd", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+      <div className="bg-ink rounded-card border border-primary/20 shadow-lg p-6">
+        <p className="m-0 mb-5 text-sm font-bold text-primary-light/70 uppercase tracking-wider">
           Imágenes actuales
         </p>
 
         {cargando ? (
-          <div style={{ textAlign: "center", color: "#a78bfa", padding: "40px" }}>Cargando imágenes...</div>
+          <StatusMessage status="loading" message="Cargando imágenes..." />
         ) : imagenes.length === 0 ? (
-          <div style={{ textAlign: "center", color: "#6b5fa0", padding: "40px", fontSize: "14px" }}>
-            Este producto no tiene imágenes todavía
-          </div>
+          <StatusMessage status="empty" message="Este producto no tiene imágenes todavía" />
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "16px" }}>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-4">
             {imagenes.map((img) => (
-              <div key={img.id_imagen} style={{
-                borderRadius: "12px", overflow: "hidden",
-                border: "1.5px solid rgba(139,92,246,0.25)",
-                background: "rgba(109,40,217,0.1)",
-                position: "relative",
-              }}>
+              <div key={img.id_imagen} className="rounded-card overflow-hidden border border-primary/20 bg-primary/10 relative">
                 <img
                   src={img.url}
                   alt={`imagen-${img.id_imagen}`}
-                  style={{ width: "100%", height: "130px", objectFit: "cover", display: "block" }}
+                  className="w-full h-[130px] object-cover block"
                 />
-                <div style={{ padding: "8px", display: "flex", justifyContent: "center" }}>
+                <div className="p-2 flex justify-center">
                   <button
                     onClick={() => handleEliminar(img.id_imagen)}
                     disabled={eliminando === img.id_imagen}
-                    style={{
-                      background: "rgba(200,40,40,0.2)", border: "1px solid rgba(200,40,40,0.4)",
-                      color: "#fca5a5", borderRadius: "8px", padding: "5px 14px",
-                      fontSize: "12px", fontWeight: "600", cursor: "pointer",
-                      opacity: eliminando === img.id_imagen ? 0.5 : 1,
-                    }}
+                    className="bg-red-500/15 border border-red-500/30 text-red-300 rounded-md px-3.5 py-1 text-xs font-semibold cursor-pointer hover:bg-red-500/25 transition-colors disabled:opacity-50"
                   >
                     {eliminando === img.id_imagen ? "Eliminando..." : "🗑️ Eliminar"}
                   </button>

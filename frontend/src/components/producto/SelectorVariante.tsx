@@ -24,12 +24,12 @@ export default function SelectorVariante({ variantes, seleccionada, onSelecciona
               key={variante.idVariante}
               onClick={() => onSeleccionar(variante)}
               disabled={sinStock}
-              className={`rounded-3xl border px-4 py-3 text-left text-sm transition duration-200 ${
+              className={`rounded-md border px-4 py-3 text-left text-sm transition duration-200 ${
                 sinStock
                   ? 'cursor-not-allowed border-gray-200 bg-gray-100 text-gray-500'
                   : estaSeleccionada
-                  ? 'border-purple-600 bg-purple-50 text-purple-700 shadow-sm'
-                  : 'border-gray-200 bg-white text-gray-700 hover:border-purple-500 hover:bg-purple-50'
+                  ? 'border-primary bg-primary-light text-primary-dark shadow-sm'
+                  : 'border-gray-200 bg-white text-gray-700 hover:border-primary hover:bg-primary-light/50'
               }`}
             >
               <span className="block font-semibold">{label}</span>

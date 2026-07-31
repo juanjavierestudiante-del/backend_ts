@@ -1,4 +1,4 @@
-import ProductCard from "../tienda/ProductCardVidrio";
+import ProductCard from "../catalogo/ProductoCard";
 import { useProductos } from "../../hooks/useCatalogo";
 
 export default function FeaturedProducts() {
@@ -8,15 +8,13 @@ export default function FeaturedProducts() {
     isError,
   } = useProductos();
 
-  
-
   const featured = productos.slice(0, 3);
 
-  console.log("productos destacados", productos);
+  if (isLoading || isError) return null;
 
   return (
     <section className="px-4 py-16 mx-auto max-w-7xl">
-      <h2 className="mb-12 text-3xl font-black text-center text-gray-800">
+      <h2 className="mb-12 text-3xl font-black text-center text-gray-800 font-display">
         PRODUCTOS DESTACADOS
       </h2>
 
@@ -25,6 +23,7 @@ export default function FeaturedProducts() {
           <ProductCard
             key={producto.idProducto}
             producto={producto}
+            featured
           />
         ))}
       </div>

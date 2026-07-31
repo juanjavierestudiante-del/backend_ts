@@ -1,4 +1,4 @@
-import { useState, Children, cloneElement } from 'react'
+import { useState, Children } from 'react'
 
 export default function Tabs(props) {
   const { children, dark = false } = props
@@ -25,8 +25,8 @@ export default function Tabs(props) {
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeIndex === tab.index
                 ? dark
-                  ? 'border-purple-500 text-purple-300'
-                  : 'border-purple-600 text-purple-600'
+                  ? 'border-primary text-primary-light'
+                  : 'border-primary text-primary'
                 : dark
                   ? 'border-transparent text-gray-400 hover:text-gray-200'
                   : 'border-transparent text-gray-500 hover:text-gray-700'

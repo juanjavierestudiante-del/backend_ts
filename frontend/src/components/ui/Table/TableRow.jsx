@@ -6,7 +6,7 @@ export default function TableRow({ children, className = '', dark = false, hover
       } ${
         hoverable
           ? dark
-            ? 'hover:bg-gray-750'
+            ? 'hover:bg-gray-700'
             : 'hover:bg-gray-50'
           : ''
       } ${className}`}

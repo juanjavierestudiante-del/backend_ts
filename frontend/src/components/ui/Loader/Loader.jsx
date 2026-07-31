@@ -28,7 +28,7 @@ export default function Loader(props) {
   return (
     <div className={`flex flex-col items-center justify-center gap-2 ${className}`}>
       <svg
-        className={`${sz} animate-spin text-purple-600`}
+        className={`${sz} animate-spin text-primary`}
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"

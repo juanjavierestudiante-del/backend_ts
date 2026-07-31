@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { obtProductos, eliminarProducto } from "../../../services/api";
 import Input from "../../../components/ui/Input/Input";
 import Button from "../../../components/ui/Button/Button";
+import StatusMessage from "../../../components/ui/StatusMessage/StatusMessage";
 
 export default function ListaProductos() {
   const [productos, setProductos] = useState([]);
@@ -48,33 +49,30 @@ export default function ListaProductos() {
 
   const renderEstrellas = (rating) =>
     Array.from({ length: 5 }, (_, i) => (
-      <span key={i} style={{ color: i < rating ? "#c084fc" : "rgba(192,132,252,0.2)", fontSize: "13px" }}>★</span>
+      <span key={i} className={`text-xs ${i < rating ? 'text-primary' : 'text-primary/20'}`}>★</span>
     ));
 
-  const stockColor = (stock) => {
-    if (stock === 0) return { bg: "rgba(185,28,28,0.25)", color: "#fca5a5" };
-    if (stock < 15)  return { bg: "rgba(161,98,7,0.25)",  color: "#fde68a" };
-    return             { bg: "rgba(109,40,217,0.25)", color: "#c4b5fd" };
+  const stockBadge = (stock) => {
+    if (stock === 0) return 'bg-red-100 text-red-700';
+    if (stock < 15) return 'bg-yellow-100 text-yellow-700';
+    return 'bg-primary-light text-primary-dark';
   };
 
-  // grilla: agregamos 140px para acciones (3 botones) y achicamos descripción
-  const GRID = "60px 260px 630px 130px 90px 70px 80px 100px 140px";
-
   return (
-    <div style={{ padding: "32px 24px", fontFamily: "'Inter','Segoe UI',sans-serif", minHeight: "100vh" }}>
+    <div className="p-6 lg:p-8 min-h-screen bg-background font-body">
 
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px", flexWrap: "wrap", gap: "16px" }}>
+      <div className="flex items-center justify-between mb-7 flex-wrap gap-4">
         <div>
-          <h1 style={{ margin: 0, fontSize: "24px", fontWeight: "700", color: "#3b1f6e", letterSpacing: "-0.02em" }}>
+          <h1 className="text-2xl font-bold text-ink tracking-tight">
             Productos
           </h1>
-          <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#8b5cf6" }}>
+          <p className="text-xs text-primary mt-1">
             {productosFiltrados.length} producto{productosFiltrados.length !== 1 ? "s" : ""} encontrado{productosFiltrados.length !== 1 ? "s" : ""}
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+        <div className="flex gap-2.5 items-center">
           <Input
             placeholder="Buscar producto, descripción o categoría..."
             value={busqueda}
@@ -82,140 +80,92 @@ export default function ListaProductos() {
             className="w-56"
           />
           <Button onClick={() => navigate("/admin/agregar-producto")} className="!px-4 !py-2">
-            ＋ Nuevo producto
+            Nuevo producto
           </Button>
         </div>
       </div>
 
       {/* Tabla */}
-      <div style={{
-        background: "rgba(30, 10, 60, 0.75)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        borderRadius: "20px",
-        border: "1.5px solid rgba(139,92,246,0.35)",
-        boxShadow: "0 8px 32px rgba(109,40,217,0.18)",
-        overflow: "hidden",
-      }}>
+      <div className="bg-ink rounded-card border border-primary/20 shadow-lg overflow-hidden">
 
         {/* Encabezado */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: GRID,
-          padding: "12px 20px",
-          background: "rgba(88,28,220,0.25)",
-          borderBottom: "1px solid rgba(139,92,246,0.3)",
-        }}>
+        <div className="grid grid-cols-[60px_1fr_2fr_120px_80px_70px_70px_90px_120px] gap-x-2 px-5 py-3 bg-primary-dark/30 border-b border-primary/20">
           {["Img", "Nombre", "Descripción", "Categoría", "Precio", "Stock", "Rating", "Creado", "Acciones"].map((h, i) => (
-            <span key={i} style={{
-              fontSize: "11px",
-              fontWeight: "700",
-              textTransform: "uppercase",
-              letterSpacing: "0.07em",
-              color: "#c4b5fd",
-              textAlign: i >= 6 ? "center" : "left",
-            }}>{h}</span>
+            <span key={i} className={`text-[11px] font-bold uppercase tracking-wider text-primary-light/70 ${i >= 6 ? 'text-center' : 'text-left'}`}>
+              {h}
+            </span>
           ))}
         </div>
 
         {/* Filas */}
         {cargando ? (
-          <div style={{ padding: "48px", textAlign: "center", color: "#a78bfa", fontSize: "14px" }}>
-            Cargando productos...
-          </div>
+          <StatusMessage status="loading" message="Cargando productos..." />
         ) : productosFiltrados.length === 0 ? (
-          <div style={{ padding: "48px", textAlign: "center", color: "#a78bfa", fontSize: "14px" }}>
-            No se encontraron productos
-          </div>
+          <StatusMessage status="empty" message="No se encontraron productos" />
         ) : (
           productosFiltrados.map((producto, idx) => {
             const img = producto.ImagenProductos?.[0]?.url;
-            const sc = stockColor(producto.stock);
             const fecha = new Date(producto.fecha_creacion).toLocaleDateString("es-AR", { day: "2-digit", month: "short", year: "2-digit" });
 
             return (
               <div
                 key={producto.id}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: GRID,
-                  padding: "12px 20px",
-                  alignItems: "center",
-                  borderBottom: idx < productosFiltrados.length - 1 ? "1px solid rgba(139,92,246,0.12)" : "none",
-                  background: idx % 2 === 0 ? "transparent" : "rgba(109,40,217,0.08)",
-                  transition: "background 0.15s",
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = "rgba(139,92,246,0.15)"}
-                onMouseLeave={e => e.currentTarget.style.background = idx % 2 === 0 ? "transparent" : "rgba(109,40,217,0.08)"}
+                className={`grid grid-cols-[60px_1fr_2fr_120px_80px_70px_70px_90px_120px] gap-x-2 items-center px-5 py-3 border-b border-primary/10 transition-colors hover:bg-primary/10 ${idx % 2 !== 0 ? 'bg-primary/5' : ''}`}
               >
                 {/* Imagen */}
-                <div style={{ width: "40px", height: "40px", borderRadius: "10px", overflow: "hidden", border: "1.5px solid rgba(192,132,252,0.35)", flexShrink: 0 }}>
+                <div className="w-10 h-10 rounded-lg overflow-hidden border border-primary/25 shrink-0">
                   {img ? (
-                    <img src={img} alt={producto.nombre} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img src={img} alt={producto.nombre} className="w-full h-full object-cover" />
                   ) : (
-                    <div style={{ width: "100%", height: "100%", background: "rgba(139,92,246,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>🎈</div>
+                    <div className="w-full h-full bg-primary/15 flex items-center justify-center text-lg">🎈</div>
                   )}
                 </div>
 
                 {/* Nombre */}
-                <div style={{ paddingRight: "10px", minWidth: 0 }}>
-                  <div style={{ fontWeight: "700", fontSize: "14px", color: "#ede9fe", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={producto.nombre}>
+                <div className="pr-2.5 min-w-0">
+                  <div className="font-bold text-sm text-primary-light truncate" title={producto.nombre}>
                     {producto.nombre}
                   </div>
                 </div>
 
-                {/* Descripción — achicada */}
-                <div style={{ paddingRight: "12px", minWidth: 0 }}>
-                  <div style={{
-                    fontSize: "11px",
-                    color: "#a78bfa",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    maxWidth: "130px",
-                  }} title={producto.descripcion}>
+                {/* Descripción */}
+                <div className="pr-3 min-w-0">
+                  <div className="text-[11px] text-primary/60 truncate max-w-[130px]" title={producto.descripcion}>
                     {producto.descripcion || "—"}
                   </div>
                 </div>
 
                 {/* Categoría */}
                 <div>
-                  <span style={{
-                    display: "inline-block", padding: "3px 10px", borderRadius: "20px",
-                    background: "rgba(139,92,246,0.2)", color: "#ddd6fe",
-                    fontSize: "11px", fontWeight: "600", whiteSpace: "nowrap",
-                  }}>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-primary/15 text-primary-light text-[11px] font-semibold whitespace-nowrap">
                     {producto.categoria?.nombre || "—"}
                   </span>
                 </div>
 
                 {/* Precio */}
-                <div style={{ fontWeight: "700", fontSize: "15px", color: "#ede9fe" }}>
+                <div className="font-bold text-[15px] text-primary-light">
                   ${parseFloat(producto.precio).toFixed(2)}
                 </div>
 
                 {/* Stock */}
                 <div>
-                  <span style={{
-                    display: "inline-block", padding: "3px 8px", borderRadius: "8px",
-                    background: sc.bg, color: sc.color, fontSize: "12px", fontWeight: "700",
-                  }}>
+                  <span className={`inline-block px-2 py-0.5 rounded-md text-xs font-bold ${stockBadge(producto.stock)}`}>
                     {producto.stock}
                   </span>
                 </div>
 
                 {/* Rating */}
-                <div style={{ textAlign: "center" }}>
+                <div className="text-center">
                   {renderEstrellas(producto.rating)}
                 </div>
 
                 {/* Fecha */}
-                <div style={{ fontSize: "12px", color: "#a78bfa", textAlign: "center" }}>
+                <div className="text-xs text-primary/60 text-center">
                   {fecha}
                 </div>
 
-                {/* Acciones — 3 botones */}
-                <div style={{ display: "flex", gap: "4px", justifyContent: "center" }}>
+                {/* Acciones */}
+                <div className="flex gap-1 justify-center">
                   <Button
                     onClick={() => navigate(`/admin/productos/editar/${producto.id}`)}
                     variant="ghost" size="sm" title="Editar"
@@ -242,19 +192,12 @@ export default function ListaProductos() {
 
         {/* Footer */}
         {!cargando && productosFiltrados.length > 0 && (
-          <div style={{
-            padding: "12px 20px",
-            background: "rgba(88,28,220,0.2)",
-            borderTop: "1px solid rgba(139,92,246,0.25)",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}>
-            <span style={{ fontSize: "12px", color: "#c4b5fd" }}>
-              Total: <strong style={{ color: "#ddd6fe" }}>{productosFiltrados.length}</strong> productos
+          <div className="px-5 py-3 bg-primary-dark/25 border-t border-primary/20 flex justify-between items-center">
+            <span className="text-xs text-primary-light/70">
+              Total: <strong className="text-primary-light">{productosFiltrados.length}</strong> productos
             </span>
-            <span style={{ fontSize: "12px", color: "#c4b5fd" }}>
-              Stock total: <strong style={{ color: "#ddd6fe" }}>{productosFiltrados.reduce((a, p) => a + p.stock, 0)}</strong> unidades
+            <span className="text-xs text-primary-light/70">
+              Stock total: <strong className="text-primary-light">{productosFiltrados.reduce((a, p) => a + p.stock, 0)}</strong> unidades
             </span>
           </div>
         )}

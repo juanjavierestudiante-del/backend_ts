@@ -149,7 +149,7 @@ export default function AtributoSelector({ idVariante, idProducto, atributosAsig
           {!mostrarNuevoValor ? (
             <button
               onClick={() => setMostrarNuevoValor(true)}
-              className="flex items-center gap-1 text-xs text-purple-400 hover:underline"
+              className="flex items-center gap-1 text-xs text-primary-light hover:underline"
             >
               <HiPlus className="w-3 h-3" />
               Nuevo valor en "{atributoActual?.nombre}"
@@ -182,7 +182,7 @@ export default function AtributoSelector({ idVariante, idProducto, atributosAsig
         {!mostrarNuevoAtributo ? (
           <button
             onClick={() => setMostrarNuevoAtributo(true)}
-            className="flex items-center gap-1 text-xs text-gray-400 hover:text-purple-400"
+            className="flex items-center gap-1 text-xs text-gray-400 hover:text-primary-light"
           >
             <HiPlus className="w-3 h-3" />
             Crear atributo nuevo (ej: "Acabado", "Fragancia")

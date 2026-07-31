@@ -1,50 +1,41 @@
-import { HiInformationCircle, HiCheckCircle, HiExclamation, HiXCircle } from 'react-icons/hi'
-import { isValidElement, cloneElement } from 'react'
+import { Loader } from 'lucide-react'
 
-const TYPE_CONFIG = {
+const VARIANTS = {
   success: {
     bg: 'bg-green-50',
     text: 'text-green-800',
     border: 'border-green-200',
-    icon: HiCheckCircle,
     iconColor: 'text-green-500',
-    darkBg: 'bg-green-900/20',
-    darkText: 'text-green-300',
-    darkBorder: 'border-green-800',
-    darkIconColor: 'text-green-400',
   },
   danger: {
     bg: 'bg-red-50',
     text: 'text-red-800',
     border: 'border-red-200',
-    icon: HiXCircle,
     iconColor: 'text-red-500',
-    darkBg: 'bg-red-900/20',
-    darkText: 'text-red-300',
-    darkBorder: 'border-red-800',
-    darkIconColor: 'text-red-400',
   },
   warning: {
     bg: 'bg-yellow-50',
     text: 'text-yellow-800',
     border: 'border-yellow-200',
-    icon: HiExclamation,
     iconColor: 'text-yellow-500',
-    darkBg: 'bg-yellow-900/20',
-    darkText: 'text-yellow-300',
-    darkBorder: 'border-yellow-800',
-    darkIconColor: 'text-yellow-400',
   },
   info: {
     bg: 'bg-blue-50',
     text: 'text-blue-800',
     border: 'border-blue-200',
-    icon: HiInformationCircle,
     iconColor: 'text-blue-500',
-    darkBg: 'bg-blue-900/20',
-    darkText: 'text-blue-300',
-    darkBorder: 'border-blue-800',
-    darkIconColor: 'text-blue-400',
+  },
+  loading: {
+    bg: 'bg-primary-light/30',
+    text: 'text-primary-dark',
+    border: 'border-primary/20',
+    iconColor: 'text-primary',
+  },
+  empty: {
+    bg: 'bg-gray-50',
+    text: 'text-gray-600',
+    border: 'border-gray-200',
+    iconColor: 'text-gray-400',
   },
 }
 
@@ -55,41 +46,23 @@ export default function Alert(props) {
     onDismiss,
     icon: CustomIcon,
     className = '',
-    dark = false,
   } = props
 
-  const config = TYPE_CONFIG[type] || TYPE_CONFIG.info
-
-  const bgClass = dark ? config.darkBg : config.bg
-  const textClass = dark ? config.darkText : config.text
-  const borderClass = dark ? config.darkBorder : config.border
-  const iconColorClass = dark ? config.darkIconColor : config.iconColor
-  const iconClassName = `mt-0.5 h-5 w-5 shrink-0 ${iconColorClass}`
-
-  // Si `icon` viene como elemento ya instanciado (<HiXCircle />), lo clonamos.
-  // Si viene como referencia de componente (HiXCircle), lo renderizamos como tag.
-  // Si no viene nada, usamos el icono por defecto del tipo.
-  let renderedIcon
-  if (isValidElement(CustomIcon)) {
-    renderedIcon = cloneElement(CustomIcon, {
-      className: `${iconClassName} ${CustomIcon.props.className || ''}`.trim(),
-    })
-  } else {
-    const IconComponent = CustomIcon || config.icon
-    renderedIcon = <IconComponent className={iconClassName} />
-  }
+  const config = VARIANTS[type] || VARIANTS.info
 
   return (
     <div
       role="alert"
-      className={`flex items-start gap-3 rounded-lg border p-4 ${bgClass} ${textClass} ${borderClass} ${className}`}
+      className={`flex items-start gap-3 rounded-lg border p-4 ${config.bg} ${config.text} ${config.border} ${className}`}
     >
-      {renderedIcon}
+      {CustomIcon ? (
+        <span className={`mt-0.5 h-5 w-5 shrink-0 ${config.iconColor}`}>{CustomIcon}</span>
+      ) : null}
       <div className="flex-1 text-sm">{children}</div>
       {onDismiss && (
         <button
           onClick={onDismiss}
-          className={`ml-auto shrink-0 rounded-lg p-1 opacity-70 hover:opacity-100 ${textClass}`}
+          className={`ml-auto shrink-0 rounded-lg p-1 opacity-70 hover:opacity-100 ${config.text}`}
           aria-label="Cerrar"
         >
           ✕

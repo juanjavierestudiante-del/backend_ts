@@ -11,8 +11,6 @@ import Footer from "./components/layout/Footer";
 
 import Home from "./pages/Home/Home";
 import Home2 from "./pages/Home/Home2";
-import Tienda from "./pages/Tienda/Tienda";
-import Producto from "./pages/Producto/Producto";
 import Carrito from "./pages/Carrito/Carrito";
 import Contacto from "./pages/Contacto/Contacto";
 import Nosotros from "./pages/Nosotros/Nosotros";
@@ -21,20 +19,16 @@ import Registro from "./pages/Registro/Registro";
 import Perfil from "./pages/Perfil/Perfil";
 
 // ====================
+// Catálogo (nuevo flujo)
+// ====================
+
+import Catalogo from "./pages/Catalogo/PaginaCatalogo";
+import PaginaProducto from "./pages/Producto/PaginaProducto";
+
+// ====================
 // Administración
 // ====================
 
-import AgregarProducto from "./pages/admin/Productos/AgregarProducto";
-import ListarProductos from "./pages/admin/Productos/ListarProductos";
-import AdminImagenes from "./pages/admin/Productos/AdminImagenes";
-// ====================
-// TypeScript
-// ====================
-import MenuCategorias from "./components/Categoria/MenuCategorias"; // no lo estoy usando, pero lo dejo por si acaso
-import PaginaProducto from "./pages/Producto/PaginaProducto";
-import PaginaCategoria from "./pages/Categoria/PaginaCategoria";
-import Catalogo from "./pages/Catalogo/PaginaCatalogo";
-// nuevo LoginPage.tsx
 import LoginPage from "./pages/admin/LoginPage";
 import DashboardPage from "./pages/admin/DashboardPage";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
@@ -43,6 +37,14 @@ import ProductoFormPage from "./pages/admin/ProductoFormPage";
 import ProductosPage from "./pages/admin/ProductosPage";
 import ProductoDetallePage from "./pages/admin/ProductoDetallePage";
 
+// ====================
+// Admin (legacy - mantener temporalmente)
+// ====================
+
+import AgregarProducto from "./pages/admin/Productos/AgregarProducto";
+import ListarProductos from "./pages/admin/Productos/ListarProductos";
+import AdminImagenes from "./pages/admin/Productos/AdminImagenes";
+
 export default function App() {
   return (
     <AuthProvider>
@@ -50,23 +52,27 @@ export default function App() {
         <Navbar />
 
         <Routes>
-          {/* prueva TypeScript*/}
-          <Route path="/home2" element={<Home2 />} />
-          <Route path="/productos/:slug" element={<PaginaProducto />} />
-          <Route path="/categoria/:slug" element={<Catalogo />} />
-          <Route path="/catalogo" element={<Catalogo />} />
-          {/* fin prueva TypeScript*/}
-          {/*jsx*/}
+          {/* Home */}
           <Route path="/" element={<Home />} />
-          <Route path="/tienda" element={<Tienda />} />
-          <Route path="/producto/:id" element={<Producto />} />
+          <Route path="/home2" element={<Home2 />} />
+
+          {/* Catálogo */}
+          <Route path="/catalogo" element={<Catalogo />} />
+          <Route path="/categoria/:slug" element={<Catalogo />} />
+          <Route path="/productos/:slug" element={<PaginaProducto />} />
+
+          {/* Carrito, Cuenta */}
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/contactos" element={<Contacto />} />
           <Route path="/nosotros" element={<Nosotros />} />
-          {/* login page de TypeScript */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route path="/perfil" element={<Perfil />} />
+
+          {/* Admin: Login */}
           <Route path="/admin/login" element={<LoginPage />} />
-          {/* ── ADMIN: RUTAS PROTEGIDAS CON LAYOUT ─── */}
-          {/* Todo lo que va adentro de AdminLayout requiere token */}
+
+          {/* Admin: Rutas protegidas con layout */}
           <Route
             path="/admin"
             element={
@@ -75,33 +81,18 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            {/* Outlet de AdminLayout renderiza estas páginas hijas */}
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="productos" element={<ProductosPage />} />
             <Route path="productos/nuevo" element={<ProductoFormPage />} />
-            {/*dejamos de usar este formulario de producto*/}
-            {/* <Route path="productos/:id/editar" element={<ProductoFormPage />} /> */}
-            {/*nuevas rutas de administración*/}
-              <Route path="productos/:id/editar" element={<ProductoDetallePage />} />
-              <Route path="productos/:id" element={<ProductoDetallePage />} />
-            {/* Acá van a ir: productos, categorias, inventario, etc. */}
+            <Route path="productos/:id" element={<ProductoDetallePage />} />
+            <Route path="productos/:id/editar" element={<ProductoDetallePage />} />
           </Route>
 
-          {/* rutas de  login, registro y perfil JSX*/}
-          <Route path="/login" element={<Login />} />
-          <Route path="/registro" element={<Registro />} />
-          <Route path="/perfil" element={<Perfil />} />
-          {/* Administración probablemte lo borremos  JSX */}
+          {/* Admin: Rutas legacy (temporal) */}
           <Route path="/admin/agregar-producto" element={<AgregarProducto />} />
-          <Route
-            path="/admin/mostrar-productos"
-            element={<ListarProductos />}
-          />
-          <Route
-            path="/admin/productos/:id/imagenes"
-            element={<AdminImagenes />}
-          />
+          <Route path="/admin/mostrar-productos" element={<ListarProductos />} />
+          <Route path="/admin/productos/:id/imagenes" element={<AdminImagenes />} />
         </Routes>
 
         <Footer />

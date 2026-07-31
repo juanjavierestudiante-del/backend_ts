@@ -38,7 +38,7 @@ export default function Select(props) {
         name={name}
         value={value}
         onChange={onChange}
-        className={`block w-full rounded-md border px-3 ${sizeClass} focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent ${
+        className={`block w-full rounded-md border px-3 ${sizeClass} focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
           dark
             ? 'bg-gray-700 border-gray-600 text-white'
             : 'bg-white border-gray-300 text-gray-900'

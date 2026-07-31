@@ -15,7 +15,7 @@ export default function MenuCategorias() {
   if (isLoading) return <p className="p-4 text-sm text-gray-500">Cargando menú...</p>;
 
   return (
-    <nav className="w-full max-w-xs p-4 space-y-2 bg-white border border-gray-200 shadow-sm rounded-3xl">
+    <nav className="w-full max-w-xs p-4 space-y-2 bg-white border border-gray-200 shadow-sm rounded-card">
       <div className="flex items-center justify-between px-3 mb-2">
         <h2 className="text-xs font-bold tracking-wider text-gray-400 uppercase">
           Categorías
@@ -24,7 +24,7 @@ export default function MenuCategorias() {
         {slug && (
           <Link
             to="/catalogo"
-            className="flex items-center gap-1 text-xs font-semibold text-purple-600 hover:text-purple-800"
+            className="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
           >
             <X size={12} />
             Quitar filtro
@@ -42,10 +42,10 @@ export default function MenuCategorias() {
             <div className="flex items-center justify-between">
               <Link
                 to={`/categoria/${categoria.slug}`}
-                className={`flex-1 block px-3 py-2 text-sm font-semibold transition rounded-2xl ${
+                className={`flex-1 block px-3 py-2 text-sm font-semibold transition-all duration-200 rounded-lg ${
                   esActiva
-                    ? 'bg-purple-50 text-purple-700'
-                    : 'text-gray-800 hover:bg-purple-50 hover:text-purple-700'
+                    ? 'bg-primary-light text-primary-dark'
+                    : 'text-gray-800 hover:bg-primary-light/50 hover:text-primary-dark'
                 }`}
               >
                 {categoria.nombre}
@@ -54,7 +54,7 @@ export default function MenuCategorias() {
               {tieneSub && (
                 <button
                   onClick={() => toggle(categoria.idCategoria)}
-                  className="p-2 text-gray-400 transition rounded-full hover:bg-purple-50 hover:text-purple-700"
+                  className="p-2 text-gray-400 transition-all duration-200 rounded-full hover:bg-primary-light/50 hover:text-primary-dark"
                   aria-label="Expandir subcategorías"
                 >
                   <ChevronDown
@@ -78,7 +78,7 @@ export default function MenuCategorias() {
                       <Link
                         key={sub.idCategoria}
                         to={`/categoria/${sub.slug}`}
-                        className={`block px-3 py-2 text-sm transition rounded-2xl ${
+                        className={`block px-3 py-2 text-sm transition-all duration-200 rounded-lg ${
                           subActiva
                             ? 'bg-gray-100 text-gray-900'
                             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'

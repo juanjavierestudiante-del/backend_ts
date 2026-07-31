@@ -49,7 +49,7 @@ export default function Input(props) {
           placeholder={placeholder}
           type={type}
           aria-invalid={!!error}
-          className={`block w-full rounded-md border px-3 ${sizeClass} focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent ${
+          className={`block w-full rounded-md border px-3 ${sizeClass} focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
             dark
               ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
               : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'

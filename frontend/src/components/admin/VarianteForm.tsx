@@ -47,7 +47,7 @@ export default function VarianteForm({
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3 p-4 border border-gray-700 rounded-lg bg-gray-800">
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>SKU</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>SKU</Label>
         <Input
           sizing="sm"
           value={form.sku}
@@ -59,7 +59,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Código de barras</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Código de barras</Label>
         <Input
           sizing="sm"
           value={form.codigoBarras || ''}
@@ -70,7 +70,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Precio de venta</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Precio de venta</Label>
         <Input
           sizing="sm"
           type="number"
@@ -83,7 +83,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Precio oferta</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Precio oferta</Label>
         <Input
           sizing="sm"
           type="number"
@@ -96,7 +96,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Marca</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Marca</Label>
         <Select
           sizing="sm"
           value={form.idMarca || ''}
@@ -111,7 +111,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Unidad</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Unidad</Label>
         <Select
           sizing="sm"
           value={form.idUnidad || ''}
@@ -128,7 +128,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Cantidad contenido</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Cantidad contenido</Label>
         <Input
           sizing="sm"
           type="number"
@@ -140,7 +140,7 @@ export default function VarianteForm({
       </div>
 
       <div>
-        <Label className="block mb-1 text-base !text-purple-400" dark>Estado</Label>
+        <Label className="block mb-1 text-base !text-primary-light" dark>Estado</Label>
         <Select
           sizing="sm"
           value={form.estado}

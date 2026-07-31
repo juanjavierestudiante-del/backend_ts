@@ -1,4 +1,4 @@
-import ProductCard from "../tienda/ProductCardVidrio";
+import ProductCard from "../catalogo/ProductoCard";
 
 export default function ProductosRelacionados({ productos }) {
   if (!productos || productos.length === 0) return null;
@@ -11,7 +11,7 @@ export default function ProductosRelacionados({ productos }) {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {productos.map((prod) => (
-          <ProductCard key={prod.id} product={prod} />
+          <ProductCard key={prod.idProducto} producto={prod} />
         ))}
       </div>
     </div>

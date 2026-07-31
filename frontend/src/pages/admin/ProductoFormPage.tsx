@@ -180,7 +180,7 @@ export default function ProductoFormPage() {
               onChange={(e) =>
                 setForm({ ...form, rating: Number(e.target.value) })
               }
-              className="rounded-lg border border-gray-600 bg-gray-700 p-2.5 text-white focus:border-purple-500 focus:ring-purple-500"
+              className="rounded-md border border-gray-600 bg-gray-700 p-2.5 text-white focus:border-primary focus:ring-primary"
             >
               <option value={0}>0</option>
               <option value={1}>1</option>

@@ -15,12 +15,10 @@ export default function Carousel({ children, className = '' }) {
 
   return (
     <div className={`relative group ${className}`}>
-      {/* Current slide */}
-      <div className="overflow-hidden rounded-lg">
+      <div className="overflow-hidden rounded-card">
         {items[currentIndex]}
       </div>
 
-      {/* Navigation arrows */}
       {items.length > 1 && (
         <>
           <button
@@ -40,7 +38,6 @@ export default function Carousel({ children, className = '' }) {
         </>
       )}
 
-      {/* Dots */}
       {items.length > 1 && (
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
           {items.map((_, index) => (
@@ -49,7 +46,7 @@ export default function Carousel({ children, className = '' }) {
               onClick={() => setCurrentIndex(index)}
               className={`w-2.5 h-2.5 rounded-full transition-colors ${
                 index === currentIndex
-                  ? 'bg-purple-600'
+                  ? 'bg-primary'
                   : 'bg-white/50 hover:bg-white/80'
               }`}
               aria-label={`Slide ${index + 1}`}
