@@ -2,7 +2,7 @@
 // Agrega el token automáticamente en cada petición via interceptor.
 import axios from 'axios';
 const adminApi = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:4000/api',
+  baseURL: import.meta.env.VITE_API_URL ,
   headers: { 'Content-Type': 'application/json' },
 });
 // Antes de cada petición, agrega el token si existe
