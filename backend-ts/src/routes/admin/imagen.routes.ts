@@ -19,4 +19,11 @@ router.post(
 router.delete('/producto/:id', imagenController.eliminarImagenProducto);
 router.delete('/variante/:id', imagenController.eliminarImagenVariante);
 
+router.post(
+  '/categoria/:idCategoria',
+  upload.single('imagen'),
+  imagenController.subirImagenCategoria
+);
+router.delete('/categoria/:id', imagenController.eliminarImagenCategoria);
+
 export default router;

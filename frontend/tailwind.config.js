@@ -22,6 +22,10 @@ export default {
         DEFAULT: '0.5rem',
         card: '1rem',
       },
+      boxShadow: {
+        'brand': '0 4px 24px -4px rgba(134, 59, 255, 0.12)',
+        'brand-lg': '0 8px 32px -4px rgba(134, 59, 255, 0.18)',
+      },
       fontFamily: {
         display: ['Sora', 'sans-serif'],
         body: ['Inter', 'sans-serif'],

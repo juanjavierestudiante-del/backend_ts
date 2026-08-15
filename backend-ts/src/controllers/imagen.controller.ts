@@ -79,3 +79,56 @@ export const eliminarImagenVariante = asyncHandler(async (req: Request, res: Res
 
   res.status(204).send();
 });
+
+// ── Categorías ──────────────────────────────────────────────────────
+
+export const subirImagenCategoria = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.file) {
+    res.status(400).json({ error: 'No se envió ningún archivo' });
+    return;
+  }
+
+  const { idCategoria } = req.params;
+
+  // Verificar que la categoría exista
+  const categoria = await prisma.categoria.findUnique({ where: { idCategoria: Number(idCategoria) } });
+  if (!categoria) {
+    res.status(404).json({ error: 'Categoría no encontrada' });
+    return;
+  }
+
+  // Si ya tenía imagen, eliminar la anterior de Cloudinary
+  if (categoria.imagenPublicId) {
+    await cloudinaryService.borrarImagen(categoria.imagenPublicId);
+  }
+
+  const { publicId, url } = await cloudinaryService.subirImagen(req.file.buffer, 'categorias');
+
+  const actualizada = await prisma.categoria.update({
+    where: { idCategoria: Number(idCategoria) },
+    data: { imagenPublicId: publicId, imagenUrl: url },
+  });
+
+  res.status(200).json(actualizada);
+});
+
+export const eliminarImagenCategoria = asyncHandler(async (req: Request, res: Response) => {
+  const categoria = await prisma.categoria.findUnique({ where: { idCategoria: Number(req.params.id) } });
+  if (!categoria) {
+    res.status(404).json({ error: 'Categoría no encontrada' });
+    return;
+  }
+
+  if (!categoria.imagenPublicId) {
+    res.status(400).json({ error: 'La categoría no tiene imagen' });
+    return;
+  }
+
+  await cloudinaryService.borrarImagen(categoria.imagenPublicId);
+  await prisma.categoria.update({
+    where: { idCategoria: Number(req.params.id) },
+    data: { imagenPublicId: null, imagenUrl: null },
+  });
+
+  res.status(204).send();
+});

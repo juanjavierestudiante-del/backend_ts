@@ -36,6 +36,8 @@ import AdminLayout from "./components/admin/AdminLayout";
 import ProductoFormPage from "./pages/admin/ProductoFormPage";
 import ProductosPage from "./pages/admin/ProductosPage";
 import ProductoDetallePage from "./pages/admin/ProductoDetallePage";
+import CategoriasPage from "./pages/admin/CategoriasPage";
+import CategoriaFormPage from "./pages/admin/CategoriaFormPage";
 
 // ====================
 // Admin (legacy - mantener temporalmente)
@@ -87,6 +89,9 @@ export default function App() {
             <Route path="productos/nuevo" element={<ProductoFormPage />} />
             <Route path="productos/:id" element={<ProductoDetallePage />} />
             <Route path="productos/:id/editar" element={<ProductoDetallePage />} />
+            <Route path="categorias" element={<CategoriasPage />} />
+            <Route path="categorias/nueva" element={<CategoriaFormPage />} />
+            <Route path="categorias/:id/editar" element={<CategoriaFormPage />} />
           </Route>
 
           {/* Admin: Rutas legacy (temporal) */}

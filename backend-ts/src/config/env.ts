@@ -4,7 +4,9 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const required = ['DATABASE_URL', 'JWT_SECRET'] as const;
+// [Bug solucionado] Agregar credenciales de Cloudinary como requeridas
+// para que la app falle al iniciar si no están configuradas
+const required = ['DATABASE_URL', 'JWT_SECRET', 'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'] as const;
 
 required.forEach((key) => {
   if (!process.env[key]) {
