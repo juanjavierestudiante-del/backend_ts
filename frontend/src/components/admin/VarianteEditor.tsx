@@ -1,16 +1,13 @@
-import { useState, useRef } from "react"
-import { HiPlus, HiPencil, HiTrash, HiUpload, HiPhotograph } from "react-icons/hi"
+import { useState } from "react"
+import { HiPlus, HiPencil, HiTrash } from "react-icons/hi"
 import {
   useVariantesPorProducto,
   useCrearVariante,
   useActualizarVariante,
   useEliminarVariante,
 } from "../../hooks/admin/useVariantes"
-import {
-  useSubirImagenVariante,
-  useEliminarImagenVariante,
-} from "../../hooks/admin/useImagenes"
 import VarianteForm from "./VarianteForm"
+import VarianteImagenes from "./VarianteImagenes"
 import AtributoSelector from "./AtributoSelector"
 import Button from "../ui/Button/Button"
 import Badge from "../ui/Badge/Badge"
@@ -26,25 +23,8 @@ export default function VarianteEditor({ idProducto }: Props) {
   const { mutate: actualizar, isPending: actualizando } =
     useActualizarVariante(idProducto)
   const { mutate: eliminar } = useEliminarVariante(idProducto)
-  const { mutate: subirImg } = useSubirImagenVariante(idProducto)
-  const { mutate: eliminarImg } = useEliminarImagenVariante(idProducto)
 
   const [formAbierto, setFormAbierto] = useState<"nuevo" | number | null>(null)
-
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [varianteParaImagen, setVarianteParaImagen] = useState<number | null>(null)
-
-  const handleSubirImagen = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const archivo = e.target.files?.[0]
-    if (!archivo || !varianteParaImagen) return
-    subirImg({ idVariante: varianteParaImagen, archivo, principal: true })
-    e.target.value = ""
-  }
-
-  const abrirSelectorImagen = (idVariante: number) => {
-    setVarianteParaImagen(idVariante)
-    inputRef.current?.click()
-  }
 
   if (isLoading) return <Loader size="md" showText={false} />
 
@@ -127,15 +107,6 @@ export default function VarianteEditor({ idProducto }: Props) {
                 <Button
                   size="xs"
                   variant="light"
-                  onClick={() => abrirSelectorImagen(variante.idVariante)}
-                  title="Subir imagen"
-                >
-                  <HiUpload className="w-3 h-3" />
-                </Button>
-
-                <Button
-                  size="xs"
-                  variant="light"
                   onClick={() =>
                     setFormAbierto(
                       formAbierto === variante.idVariante
@@ -162,33 +133,12 @@ export default function VarianteEditor({ idProducto }: Props) {
               </div>
             </div>
 
-            {variante.imagenes?.length > 0 && (
-              <div className="flex gap-2 mt-2">
-                {variante.imagenes.map((img: any) => (
-                  <div key={img.idImagen} className="relative w-16 h-16 group">
-                    <img
-                      src={img.url}
-                      alt="variante"
-                      className="object-cover w-full h-full border border-gray-600 rounded"
-                    />
-                    <button
-                      onClick={() => eliminarImg(img.idImagen)}
-                      className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full p-0.5
-                                 opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <HiTrash className="h-2.5 w-2.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {variante.imagenes?.length === 0 && (
-              <p className="flex items-center gap-1 mt-1 text-xs text-gray-500">
-                <HiPhotograph className="w-3 h-3" />
-                Sin imágenes
-              </p>
-            )}
+            {/* Gestión de imágenes inline */}
+            <VarianteImagenes
+              idVariante={variante.idVariante}
+              idProducto={idProducto}
+              imagenes={variante.imagenes || []}
+            />
 
             {formAbierto === variante.idVariante && (
               <div className="mt-3">
@@ -215,14 +165,6 @@ export default function VarianteEditor({ idProducto }: Props) {
           Sin variantes todavía
         </p>
       )}
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        className="hidden"
-        onChange={handleSubirImagen}
-      />
     </div>
   )
 }

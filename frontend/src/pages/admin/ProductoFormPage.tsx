@@ -91,7 +91,7 @@ export default function ProductoFormPage() {
             <Input
               id="nombre"
               value={form.nombre}
-              onChange={(e) => setForm({ ...form, nombre: e.target.value })}
+              onChange={(e : React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, nombre: e.target.value })}
               required
               dark
             />
@@ -103,7 +103,7 @@ export default function ProductoFormPage() {
             <Select
               id="categoria"
               value={form.idCategoria}
-              onChange={(e) =>
+              onChange={(e : React.ChangeEvent<HTMLSelectElement>) =>
                 setForm({ ...form, idCategoria: Number(e.target.value) })
               }
               required
@@ -124,7 +124,7 @@ export default function ProductoFormPage() {
             <Input
               id="descCorta"
               value={form.descripcionCorta}
-              onChange={(e) =>
+              onChange={(e : React.ChangeEvent<HTMLInputElement>) =>
                 setForm({ ...form, descripcionCorta: e.target.value })
               }
               placeholder="Texto breve para listados"
@@ -139,7 +139,7 @@ export default function ProductoFormPage() {
               id="desc"
               rows={4}
               value={form.descripcion}
-              onChange={(e) =>
+              onChange={(e : React.ChangeEvent<HTMLTextAreaElement>) =>
                 setForm({ ...form, descripcion: e.target.value })
               }
               placeholder="Descripción completa del producto"
@@ -153,7 +153,7 @@ export default function ProductoFormPage() {
             <Select
               id="estado"
               value={form.estado}
-              onChange={(e) => setForm({ ...form, estado: e.target.value })}
+              onChange={(e : React.ChangeEvent<HTMLSelectElement>) => setForm({ ...form, estado: e.target.value })}
               dark
             >
               <option value="Borrador">Borrador</option>
@@ -167,7 +167,7 @@ export default function ProductoFormPage() {
           <ToggleSwitch
             label="Producto destacado (aparece en home)"
             checked={form.destacado}
-            onChange={(val) => setForm({ ...form, destacado: val })}
+            onChange={(val : boolean) => setForm({ ...form, destacado: val })}
             dark
           />
 
@@ -177,7 +177,7 @@ export default function ProductoFormPage() {
             <select
               id="rating"
               value={form.rating}
-              onChange={(e) =>
+              onChange={(e : React.ChangeEvent<HTMLSelectElement>) =>
                 setForm({ ...form, rating: Number(e.target.value) })
               }
               className="rounded-md border border-gray-600 bg-gray-700 p-2.5 text-white focus:border-primary focus:ring-primary"

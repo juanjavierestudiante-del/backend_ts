@@ -29,6 +29,7 @@ export interface ImagenVariante {
   idImagen: number;
   url: string;
   principal: boolean;
+  ordenImagen: number;
 }
 
 export interface Inventario {

@@ -20,3 +20,13 @@ export const upload = multer({
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB máximo por imagen
 });
+
+// Para subida múltiple (máx 20 imágenes por request)
+export const uploadMultiple = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+    files: 20,
+  },
+});
